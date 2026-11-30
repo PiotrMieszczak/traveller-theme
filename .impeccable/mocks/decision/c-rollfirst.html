@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>C · Roll-first</title>
+<link rel="stylesheet" href="../../../styles/fonts.css">
+<style>
+:root{--void:#08111e;--ground:#0d1a2b;--panel:#13243b;--panel2:#1a3150;--line:#28446a;--soft:rgb(40 68 106/.55);--ink:#dbe8f4;--ink2:#a9c0d6;--ink3:#8199b2;--route:#6fb3ea;--red:#ef5a5f;--green:#4fc790;--amber:#ffc23d;
+--band:#b8430f;--band-ink:#fff7f0;--tab:#7a2c08;--tab-ink:#f6d9c8}
+*{box-sizing:border-box;margin:0}
+body{width:800px;height:900px;overflow:hidden;background:var(--ground);color:var(--ink);font:15px/1.35 "Barlow",sans-serif;font-variant-numeric:tabular-nums}
+.hdr{height:34px;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--void);border-bottom:1px solid var(--line);font:600 13px "Barlow Semi Condensed";letter-spacing:.08em;text-transform:uppercase}
+.hdr .dot{width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--void),0 0 0 3.5px var(--amber)}
+.hdr .r{margin-left:auto;display:flex;gap:16px;color:var(--ink2)}
+.band{background:var(--band);color:var(--band-ink);display:flex;align-items:center;gap:14px;padding:10px 16px}
+.av{width:46px;height:46px;background:linear-gradient(160deg,#3a4a5e,#1b2533);border:2px solid var(--band-ink)}
+.band h1{font:600 26px/1 "Barlow Semi Condensed";text-transform:uppercase}
+.band p{font:500 13px "Barlow Semi Condensed";letter-spacing:.03em;margin-top:3px}
+.band .upp{margin-left:auto;text-align:right}.band .upp b{font:400 22px "JetBrains Mono";letter-spacing:.06em}.band .upp span{display:block;font:600 11px "Barlow Semi Condensed";letter-spacing:.12em;text-transform:uppercase}
+.vit{display:flex;gap:22px;padding:7px 16px;background:var(--tab);color:var(--tab-ink);font-size:13px}.vit b{color:#fff;font-weight:600}
+/* The roller: one search, one list of everything rollable, each row already showing its full check */
+.tool{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--void)}
+.search{flex:1;height:34px;display:flex;align-items:center;padding:0 10px;background:var(--panel);border:1px solid var(--route);color:var(--ink);font-size:15px}
+.search i{width:1px;height:18px;background:var(--route);margin-left:1px}
+.chip{height:30px;display:flex;align-items:center;padding:0 10px;border:1px solid var(--line);font:600 12px "Barlow Semi Condensed";letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.chip.on{background:var(--panel2);border-color:var(--ink3);color:var(--ink)}
+.mod{display:flex;border:1px solid var(--line)}.mod span{padding:5px 9px;font:600 12px "Barlow Semi Condensed";letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}.mod span.on{background:var(--panel2);color:var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 250px;height:650px}
+.list{overflow:hidden;border-right:1px solid var(--line)}
+.gh{padding:9px 14px 5px;font:600 11px "Barlow Semi Condensed";letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.r{display:grid;grid-template-columns:1fr 70px 82px;align-items:center;padding:7px 14px;border-bottom:1px solid var(--soft)}
+.r .n small{color:var(--ink3);font-size:13px}
+.r .src{font:500 12px "JetBrains Mono";color:var(--ink3);text-align:right}
+.r .t{font:600 15px "JetBrains Mono";text-align:right}
+.r.sp{padding-left:30px}.r.sp .n{font-size:14px;color:var(--ink2)}.r.sp.on .n{color:var(--ink);font-weight:600}
+.r.hov{background:var(--panel2);box-shadow:inset 3px 0 0 var(--band)}
+.r.hurt .n{color:var(--red)}
+.side{padding:14px;background:var(--ground)}
+.box{background:var(--panel);border:1px solid var(--line);margin-bottom:14px}
+.box h2{padding:7px 12px;background:var(--panel2);font:600 13px "Barlow Semi Condensed";letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.log{padding:8px 12px;border-bottom:1px solid var(--soft);font-size:14px}.log:last-child{border:0}
+.log div{display:flex;justify-content:space-between}.log b{font:600 16px "JetBrains Mono"}.log small{color:var(--ink3);font-size:12px}
+.ok{color:var(--green)}.no{color:var(--red)}
+.dmg{padding:10px 12px}
+.dmg .row{display:grid;grid-template-columns:36px 1fr 40px;gap:8px;align-items:center;margin:4px 0;font-size:13px}
+.trk{display:flex;gap:2px;height:5px}.trk i{flex:1;background:var(--ink3)}.trk i.x{background:none;box-shadow:inset 0 0 0 1px var(--red)}
+</style></head><body>
+<div class="hdr"><span class="dot"></span>Rhys Venn<span class="r"><span>Theme</span><span>Close</span></span></div>
+<div class="band"><div class="av"></div><div><h1>Rhys Venn</h1><p>Gunner, Harrier · Human · 34 · Drinax</p></div><div class="upp"><b>7A5B85</b><span>UPP, current</span></div></div>
+<div class="vit"><span>Damage <b>4</b></span><span>Armour <b>+5</b></span><span>Initiative <b>+1</b></span><span>Dodge <b>+1</b></span><span>Cr <b>12,400</b></span></div>
+<div class="tool"><div class="search">sen<i></i></div><span class="chip on">All</span><span class="chip">Skills</span><span class="chip">Weapons</span><div class="mod"><span>Bane</span><span class="on">Normal</span><span>Boon</span></div></div>
+<div class="cols">
+  <div class="list">
+    <div class="gh">Matches · press Enter to roll the first</div>
+    <div class="r sp on hov"><span class="n">Electronics (Sensors)</span><span class="src">1 + INT</span><span class="t">2D+2</span></div>
+    <div class="r sp"><span class="n">Electronics (Comms)</span><span class="src">0 + INT</span><span class="t">2D+1</span></div>
+    <div class="gh">Characteristics</div>
+    <div class="r"><span class="n">DEX <small>10</small></span><span class="src">DM</span><span class="t">2D+1</span></div>
+    <div class="r hurt"><span class="n">END <small>5 of 9</small></span><span class="src">DM</span><span class="t">2D−1</span></div>
+    <div class="r"><span class="n">INT <small>11</small></span><span class="src">DM</span><span class="t">2D+1</span></div>
+    <div class="gh">Weapons</div>
+    <div class="r"><span class="n">Laser Carbine <small>4D dmg</small></span><span class="src">1 + DEX</span><span class="t">2D+2</span></div>
+    <div class="r"><span class="n">Pulse Laser turret <small>2D dmg</small></span><span class="src">2 + DEX</span><span class="t">2D+3</span></div>
+    <div class="gh">Skills · by level</div>
+    <div class="r sp on"><span class="n">Gunner (Turret)</span><span class="src">2 + DEX</span><span class="t">2D+3</span></div>
+    <div class="r sp on"><span class="n">Pilot (Spacecraft)</span><span class="src">1 + DEX</span><span class="t">2D+2</span></div>
+    <div class="r"><span class="n">Recon</span><span class="src">1 + INT</span><span class="t">2D+2</span></div>
+    <div class="r"><span class="n">Streetwise</span><span class="src">1 + SOC</span><span class="t">2D+0</span></div>
+    <div class="r"><span class="n">Vacc Suit</span><span class="src">0 + DEX</span><span class="t">2D+1</span></div>
+    <div class="r"><span class="n">Untrained <small>any other</small></span><span class="src">−3 + DM</span><span class="t">2D−3</span></div>
+  </div>
+  <aside class="side">
+    <section class="box"><h2>Last rolls</h2>
+      <div class="log"><div><span>Gunner (Turret)</span><b class="ok">11</b></div><small>2D+3 vs 8 · success, effect +3</small></div>
+      <div class="log"><div><span>Vacc Suit</span><b class="no">6</b></div><small>2D+1 vs 8 · failure, effect −2</small></div>
+    </section>
+    <section class="box"><h2>Physical</h2><div class="dmg">
+      <div class="row"><b>STR</b><div class="trk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>7/7</span></div>
+      <div class="row"><b>DEX</b><div class="trk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>10/10</span></div>
+      <div class="row"><b>END</b><div class="trk"><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div><span class="no">5/9</span></div>
+    </div></section>
+  </aside>
+</div>
+</body></html>

@@ -1,0 +1,139 @@
+/* Mongoose Traveller 2e (mgt2e) sheets and chat cards, re-inked for the chart.
+   The system hard-codes a light Mongoose palette, so these lists mirror its own selectors
+   (taken from mgt2e 0.23.3.3 css). Colours that carry meaning (DM high/low, criticals,
+   damage tracks, crew role bands, boon/bane) are deliberately left as the system draws them.
+   shortcut: selector lists track mgt2e 0.23.x; re-run the extraction when the system's css changes. */
+
+body.tt-theme.theme-dark.system-mgt2e {
+  --title-bg: var(--tt-panel-2);
+  --title: var(--tt-ink);
+  --panel-bg: var(--tt-panel);
+  --sheet-bg: var(--tt-ground);
+  --mongoose-orange: var(--tt-panel-2);
+  --mongoose-blue: var(--tt-route);
+  --mongoose-dark: var(--tt-void);
+  --mongoose-page: var(--tt-panel);
+  --mongoose-text: var(--tt-ink);
+}
+
+/* Fonts: the system loads Roboto and Anton from Google; the theme's own faces replace them. */
+body.tt-theme.theme-dark.system-mgt2e :is(.window-app, .mgt2e, .mgt2e-chat-message, div.chat-package, div.chat-trade) {
+  font-family: var(--font-sans);
+}
+
+/* Dark sheet grounds: chart navy on hex paper */
+body.tt-theme.theme-dark.system-mgt2e :where(
+  .mgt2e .window-content, .traveller-sheet, .npc-sheet, .creature-sheet, .item-sheet, .item-block,
+  .associate form, .world-data form, .swarm-sheet h1.charname, .npc-sheet .title, .npc-sheet h2.charname
+) {
+  background: var(--tt-hex) 0 0 / 30px 17.32px, var(--tt-ground);
+  color: var(--tt-ink);
+}
+body.tt-theme.theme-dark.system-mgt2e :where(
+  .mgt2e .shadow, .npc-sheet .shadow, .mgt2e h1.actor-name input,
+  .mgt2e .traveller-skills input.skill-fixed, .mgt2e .traveller-skills input.skill-level,
+  .npc-sheet .damage-stat input, .npc-sheet .resource input.field-value, .npc-sheet table.equipment td,
+  .swarm-sheet .swarm-left .side-panel input.field-value, .vehicle-weapons li.vehicle-weapon,
+  .actor-crew-list li.actor-passenger h4, ol.effects-list li, div.upp-data:hover, li.active-weapon .item-edit,
+  .pill-container .world-pill .fas, div.chat-package
+) {
+  background-color: var(--tt-panel);
+  color: var(--tt-ink);
+  border-color: var(--tt-line);
+}
+
+/* Light Mongoose panels become chart panels */
+body.tt-theme.theme-dark.system-mgt2e :where(
+  .actor .characteristic-value, .actor .input-value, .actor .skill-fixed, .actor .skill-level,
+  .actor-crew-list .actor-crew, .actor-crew-list li.actor-passenger, .actor-description .editor,
+  .actor-items .item, .actor-items .item h4, .actor-items .item-armour h4, .actor-items li.item-weapon h4,
+  .behaviour-field, .creature-sheet .description, .creature-sheet h1.charname input,
+  .crew-member-dialog .crew-role .inline-role, .crew-member-dialog li.crew-role,
+  .finance-description .editor, .fuelPurchase h4, .item-description .editor, .item-sheet .shadow,
+  .mgt2e-chat-message, .pill-container, .resource .writable, .shadow, .ship-cargo h4,
+  .trade-configuration .trade, .two-data .value-input, div.chat-trade, div.mini-value span,
+  div.skill-description, form.career, form.career div.grid input, form.career section.history-description,
+  h1.charname input, li.active-weapon .item-attack, ol.actor-items li.item-status-equipped,
+  section.briefing, section.id-card, section.id-card .id-data span, span.skill-roll, tr.targeted-cha-row td
+) {
+  background-color: var(--tt-panel);
+  color: var(--tt-ink);
+  border-color: var(--tt-line);
+}
+body.tt-theme.theme-dark.system-mgt2e :where(
+  .crew-member-dialog .crew-role .inline-role:hover, .skillGain-spec:hover, div.damage-message:hover
+) {
+  background-color: var(--tt-panel-2);
+}
+
+/* Orange Mongoose title bars become chart labels: panel, caps, a route line beneath */
+body.tt-theme.theme-dark.system-mgt2e :where(
+  .actor-crew .role-action-button, .actor-crew-list .actor-crew h4, .attack-title, .bay-header,
+  .behaviour-field .behaviour-item, .behaviour-field .trait-item, .crew-member-dialog li.crew-role h4,
+  .field-label, .history-list .history-header, .mgt2e .box-title, .mgt2e .pill-container .trait-pill,
+  .mgt2e-chat-message h2, .npc-sheet .damage-stat label, .npc-sheet .resource label, .npc-sheet h2,
+  .npc-sheet table.equipment th, .npc-traits table th, .pill-container .hull-pill,
+  .salvo h2, .salvo-action, .swarm-sheet .swarm-left .side-panel .box-title, .swarm-sheet div.resource label.field-label,
+  .vehicle-weapons li.vehicle-weapon h4, .world-data-sheet select.world-data-type, div.attack-message h2,
+  div.chat-package .stats .stat .stat-hdr, div.mini-value, div.skill-message h2,
+  div.spacecraft-attacks .weapon-action-button, div.weapon-action-block .action, h1.career, h1.charname, label.box-title
+) {
+  background-color: var(--tt-panel-2);
+  color: var(--tt-ink);
+  border-color: var(--tt-line);
+  font-family: "Barlow Semi Condensed", var(--font-sans);
+  letter-spacing: 0.04em;
+}
+body.tt-theme.theme-dark.system-mgt2e div.attack-message {
+  border-color: var(--tt-line);
+}
+body.tt-theme.theme-dark.system-mgt2e :is(div.chat-package h3, div.chat-package h4, div.chat-trade h3) {
+  color: var(--tt-route);
+}
+
+/* Black text written for light panels */
+body.tt-theme.theme-dark.system-mgt2e :where(
+  .actor .characteristic-readonly, .actor .rollType, .actor-items .item h4, .bay-head label, .field-label-subtle,
+  .fuelPurchase h4, .history-list, .item-block h4, .item-label, .items-list,
+  .mgt2e-chat-message .requested-target .skill-difficulty, .software-list, .software-list .software-header,
+  .uwp-data label, li.items-header .career-notes, .skill-options, .ship-cargo h4
+) {
+  color: var(--tt-ink);
+}
+body.tt-theme.theme-dark.system-mgt2e :is(.rollable:hover, .rollable:focus, .addNewSkill:hover) {
+  color: var(--tt-route);
+}
+body.tt-theme.theme-dark.system-mgt2e .actor .rollTypeActive {
+  background: var(--tt-route-deep);
+  color: var(--color-light-1);
+}
+
+/* UWP and codes read as chart data */
+body.tt-theme.theme-dark.system-mgt2e :is(.uwp-data input, .uwp-digit) {
+  font-family: var(--font-monospace);
+}
+
+/* The system's display faces (Anton, Courier) swapped for the chart's label and code faces */
+body.tt-theme.theme-dark.system-mgt2e :where(
+  section.briefing h2, div.item-status, .journal-sheet form.journal-header input.title,
+  div.journal-career :is(h1, h2, h3, .career-hdr, p.career-h1, p.career-h2)
+) {
+  font-family: "Barlow Semi Condensed", var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+body.tt-theme.theme-dark.system-mgt2e :is(section.id-card, section.id-card span.upp) {
+  font-family: var(--font-monospace);
+}
+
+/* Characteristic damage keeps its warning, in the chart's red-zone colour */
+body.tt-theme.theme-dark.system-mgt2e .hits-box input.hits-state-low {
+  background-color: rgb(239 90 95 / 0.2);
+  border-color: var(--tt-red);
+  color: var(--color-light-1);
+}
+body.tt-theme.theme-dark.system-mgt2e .hits-box input.hits-state-zero {
+  background-color: var(--tt-red);
+  border-color: var(--tt-red);
+  color: var(--tt-void);
+}

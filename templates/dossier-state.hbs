@@ -1,0 +1,5 @@
+<span class="tt-states" role="group">
+  <button type="button" class="item-activate {{#if (eq item.state.key 'equipped')}}on{{/if}}" title="{{localize 'TT.Sheet.EquipHint'}}">{{localize item.state.equipText}}</button>
+  <button type="button" class="item-carry {{#if (eq item.state.key 'carried')}}on{{/if}}">{{localize 'TT.Sheet.Carried'}}</button>
+  <button type="button" class="item-store {{#if (eq item.state.key 'owned')}}on{{/if}}">{{localize 'TT.Sheet.Stowed'}}</button>
+</span>{{#if edit}} <a class="item-delete tt-del" title="{{localize 'TT.Sheet.Delete'}}"><i class="fas fa-trash"></i></a>{{/if}}

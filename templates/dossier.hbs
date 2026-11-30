@@ -1,0 +1,182 @@
+<form class="{{cssClass}} tt-sheet tt-th-{{tt.theme}} {{#if tt.edit}}tt-editing{{/if}}" autocomplete="off">
+<div class="tt-wrap">
+
+  {{!-- Spine: who you are and what your body can do, in the faction colour --}}
+  <aside class="tt-spine">
+    <img class="tt-por actor-draggable" src="{{actor.img}}" data-edit="img" data-actor-id="{{actor._id}}" alt="{{actor.name}}">
+    <div class="tt-id">
+      {{#if tt.edit}}
+        <input class="tt-name-in" name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'TT.Sheet.Name'}}">
+        <input name="system.sophont.profession" type="text" value="{{system.sophont.profession}}" placeholder="{{localize 'TT.Sheet.Post'}}">
+        <div class="tt-id-row">
+          <input name="system.sophont.species" type="text" value="{{system.sophont.species}}" placeholder="{{localize 'MGT2.TravellerSheet.Species'}}">
+          <input name="system.sophont.age" type="text" value="{{system.sophont.age}}" placeholder="{{localize 'MGT2.TravellerSheet.Age'}}">
+        </div>
+        <input name="system.sophont.homeworld" type="text" value="{{system.sophont.homeworld}}" placeholder="{{localize 'MGT2.TravellerSheet.Homeworld'}}">
+      {{else}}
+        <h1>{{actor.name}}</h1>
+        {{#if system.sophont.profession}}<div class="tt-post">{{system.sophont.profession}}</div>{{/if}}
+        <p>{{system.sophont.species}}{{#if system.sophont.age}} · {{system.sophont.age}}{{/if}}{{#if system.sophont.homeworld}} · {{system.sophont.homeworld}}{{/if}}</p>
+      {{/if}}
+    </div>
+    <div class="tt-upp" title="{{localize 'TT.Sheet.UppHint'}}"><span>{{localize 'TT.Sheet.UPP'}}</span><b>{{tt.upp}}</b></div>
+
+    <div class="tt-chars">
+      {{#each tt.characteristics as |c|}}
+      <div class="tt-c {{#if c.hurt}}hurt{{/if}}">
+        <label class="tt-k rollable" data-roll="2D6+@{{c.key}}" data-label="{{c.key}}" data-cha="{{c.key}}"
+               title="{{localize (concat 'MGT2.Characteristics.' c.key)}} · {{localize 'TT.Sheet.RollHint'}}">{{localize (concat 'MGT2.' c.key)}}</label>
+        <div class="tt-cv">
+          {{#if ../tt.edit}}
+            <input type="number" min="0" max="20" name="system.characteristics.{{c.key}}.value" value="{{c.max}}" data-dtype="Number">
+          {{else}}
+            <span class="tt-v rollable" data-roll="2D6+@{{c.key}}" data-label="{{c.key}}" data-cha="{{c.key}}">{{c.current}}{{#if c.physical}} <small>/ {{c.max}}</small>{{/if}}{{#if c.hurt}} <em>−{{c.lost}}</em>{{/if}}</span>
+          {{/if}}
+          {{#if c.track}}
+            <div class="tt-trk edit-dmg" title="{{localize 'TT.Sheet.DamageHint'}}">{{#each c.track}}<i class="{{#if lost}}x{{/if}}"></i>{{/each}}</div>
+          {{/if}}
+        </div>
+        <span class="tt-dm">{{c.dm}}</span>
+      </div>
+      {{/each}}
+    </div>
+    <div class="tt-foot">
+      {{#if tt.edit}}<input name="system.player" type="text" value="{{system.player}}" placeholder="{{localize 'MGT2.TravellerSheet.Player'}}">
+      {{else}}{{#if system.player}}{{localize 'MGT2.TravellerSheet.Player'}}: {{system.player}}{{/if}}{{/if}}
+    </div>
+  </aside>
+
+  <main class="tt-main">
+    <div class="tt-vit">
+      <div class="tt-vit-dmg {{#if tt.damageTotal}}bad{{/if}} edit-dmg" title="{{localize 'TT.Sheet.DamageHint'}}"><small>{{localize 'TT.Sheet.Damage'}}</small><b>{{tt.damageTotal}}</b></div>
+      <div><small>{{localize 'TT.Sheet.Armour'}}</small><b>{{tt.armour.protection}} <small>{{tt.armour.name}}</small></b></div>
+      <div><small>{{localize 'TT.Sheet.Initiative'}}</small><b>{{tt.initiative}}</b></div>
+      <div class="dodgeRoll" title="{{localize 'TT.Sheet.DodgeHint'}}"><small>{{localize 'TT.Sheet.Dodge'}}</small><b>{{tt.dodge}}</b></div>
+      <div class="{{#if tt.load.encumbered}}bad{{/if}}"><small>{{localize 'TT.Sheet.Load'}}</small><b>{{tt.load.carried}} <small>/ {{tt.load.heavy}} kg</small></b></div>
+    </div>
+
+    <nav class="tt-tabs sheet-tabs tabs" data-group="primary">
+      <a class="item" data-tab="skills">{{localize 'MGT2.TravellerSheet.Skills'}}</a>
+      <a class="item" data-tab="gear">{{localize 'TT.Sheet.Gear'}}</a>
+      <a class="item" data-tab="finance">{{localize 'MGT2.TravellerSheet.Finance'}}</a>
+      <a class="item" data-tab="record">{{localize 'TT.Sheet.Record'}}</a>
+      {{#if tt.canEdit}}<a class="item tt-tab-end" data-tab="settings">{{localize 'MGT2.TravellerSheet.Settings'}}</a>{{/if}}
+    </nav>
+
+    <section class="tt-body">
+
+      {{!-- Skills: every skill, alphabetical; the check shown uses the skill's usual characteristic --}}
+      <div class="tab" data-group="primary" data-tab="skills">
+        <div class="tt-bar">
+          <input class="tt-filter" type="search" placeholder="{{localize 'TT.Sheet.Filter'}}">
+          <span class="tt-seg">
+            <button type="button" data-tt-show="trained" class="{{#if tt.trainedOnly}}on{{/if}}">{{localize 'TT.Sheet.Trained'}}</button>
+            <button type="button" data-tt-show="all" class="{{#unless tt.trainedOnly}}on{{/unless}}">{{localize 'TT.Sheet.All'}}</button>
+          </span>
+        </div>
+        <div class="tt-cols">
+          {{#each tt.columns as |col|}}
+          <div class="tt-list">
+            {{#each col as |s|}}
+              <div class="tt-sk {{#if s.trained}}tr{{else}}un{{/if}} {{#unless ../../tt.edit}}rollable{{/unless}} skill-draggable" data-roll="2d6" data-rolltype="skill" data-skill="{{s.id}}" data-name="{{s.label}}" title="{{s.breakdown}} = {{s.check}} · {{localize 'TT.Sheet.RollHint'}}">
+                {{#if s.hasSpecs}}<button type="button" class="tt-spec-toggle" data-skill="{{s.id}}" aria-expanded="{{s.open}}" aria-label="{{localize 'TT.Sheet.Specialities'}}"><i class="fas {{#if s.open}}fa-caret-down{{else}}fa-caret-right{{/if}}"></i></button>{{else}}<span></span>{{/if}}
+                <span class="tt-n">{{s.label}}{{#if s.summary}}{{#unless s.open}} <small>{{s.summary}}</small>{{/unless}}{{/if}}</span>
+                {{#if ../../tt.edit}}
+                  <input type="checkbox" name="system.skills.{{s.id}}.trained" {{checked s.trained}} data-dtype="Boolean">
+                  {{#if s.trained}}<input class="tt-lv-in" type="number" min="0" name="system.skills.{{s.id}}.value" value="{{s.level}}" data-dtype="Number">{{else}}<span></span>{{/if}}
+                {{else}}
+                  <span class="tt-lv">{{#if s.trained}}{{s.level}}{{else}}–{{/if}}</span>
+                  <span class="tt-chk">{{s.check}}</span>
+                {{/if}}
+              </div>
+              {{#if s.open}}{{#each s.specs as |sp|}}
+                <div class="tt-sk sp {{#if sp.raised}}tr{{/if}} {{#unless ../../../tt.edit}}rollable{{/unless}}" data-roll="2d6" data-rolltype="skill" data-skill="{{s.id}}" data-spec="{{sp.id}}" data-name="{{s.label}} {{sp.label}}" title="{{s.label}} ({{sp.label}}) {{sp.level}} + {{sp.cha}} = {{sp.check}}">
+                  <span></span>
+                  <span class="tt-n">{{sp.label}}{{#if (ne sp.cha s.cha)}} <small>{{sp.cha}}</small>{{/if}}</span>
+                  {{#if ../../../tt.edit}}
+                    <span></span>
+                    <input class="tt-lv-in" type="number" min="0" name="system.skills.{{s.id}}.specialities.{{sp.id}}.value" value="{{sp.level}}" data-dtype="Number">
+                  {{else}}
+                    <span class="tt-lv">{{sp.level}}</span>
+                    <span class="tt-chk">{{sp.check}}</span>
+                  {{/if}}
+                </div>
+              {{/each}}{{/if}}
+            {{/each}}
+          </div>
+          {{/each}}
+        </div>
+        <p class="tt-note">{{localize 'TT.Sheet.SkillsNote'}}</p>
+      </div>
+
+      {{!-- Gear --}}
+      <div class="tab" data-group="primary" data-tab="gear">
+        <section class="tt-load {{#if tt.load.encumbered}}bad{{/if}}">
+          <div class="tt-row"><span class="tt-cap">{{localize 'TT.Sheet.CarriedLoad'}}</span>
+            <span><b>{{tt.load.carried}} kg</b> · {{#if tt.load.encumbered}}{{localize 'TT.Sheet.Encumbered'}}{{else}}{{localize 'TT.Sheet.Unencumbered'}}{{/if}}</span></div>
+          <div class="tt-meter"><i style="width:{{tt.load.pct}}%"></i><u style="left:{{tt.load.mark}}%"></u></div>
+          <div class="tt-scale"><span>0</span><span>{{tt.load.heavy}} kg · {{localize 'TT.Sheet.HeavyHint'}}</span><span>{{tt.load.max}} kg</span></div>
+        </section>
+
+        <section class="tt-tbl">
+          <h2>{{localize 'TT.Sheet.Weapons'}} {{#if tt.edit}}<a class="item-create" data-type="weapon"><i class="fas fa-plus"></i> {{localize 'TT.Sheet.Add'}}</a>{{/if}}</h2>
+          {{#if tt.weapons.length}}
+          <table>
+            <tr><th>{{localize 'TT.Sheet.Weapon'}}</th><th class="num">TL</th><th class="num">{{localize 'TT.Sheet.Range'}}</th><th class="num">{{localize 'TT.Sheet.Dmg'}}</th><th class="num">{{localize 'TT.Sheet.Ammo'}}</th><th class="num">kg</th><th>{{localize 'TT.Sheet.State'}}</th><th class="num">{{localize 'TT.Sheet.Attack'}}</th></tr>
+            {{#each tt.weapons as |w|}}
+            <tr class="item {{w.state.key}}" data-item-id="{{w.id}}">
+              <td class="nm"><a class="item-edit">{{w.name}}</a><span class="sub">{{w.skillText}}{{#if w.traits}} · {{w.traits}}{{/if}}</span></td>
+              <td class="num">{{w.tl}}</td><td class="num">{{w.range}}</td><td class="num">{{w.damage}}</td><td class="num">{{w.ammo}}</td><td class="num">{{w.weight}}</td>
+              <td>{{> "modules/traveller-theme/templates/dossier-state.hbs" item=w edit=../tt.edit}}</td>
+              <td class="num"><a class="tt-roll rollable" data-roll-type="item" title="{{localize 'TT.Sheet.AttackHint'}}"><i class="fas fa-dice"></i> {{w.check}}</a></td>
+            </tr>
+            {{/each}}
+          </table>
+          {{else}}<div class="tt-empty">{{localize 'TT.Sheet.NoWeapons'}}</div>{{/if}}
+        </section>
+
+        <section class="tt-tbl">
+          <h2>{{localize 'TT.Sheet.ArmourTitle'}} <em>{{localize 'TT.Sheet.ArmourHint'}}</em> {{#if tt.edit}}<a class="item-create" data-type="armour"><i class="fas fa-plus"></i> {{localize 'TT.Sheet.Add'}}</a>{{/if}}</h2>
+          {{#if tt.armourItems.length}}
+          <table>
+            <tr><th>{{localize 'TT.Sheet.ArmourTitle'}}</th><th class="num">{{localize 'TT.Sheet.Prot'}}</th><th class="num">Rad</th><th class="num">TL</th><th class="num">kg</th><th>{{localize 'TT.Sheet.Requires'}}</th><th>{{localize 'TT.Sheet.State'}}</th></tr>
+            {{#each tt.armourItems as |a|}}
+            <tr class="item {{a.state.key}}" data-item-id="{{a.id}}">
+              <td class="nm"><a class="item-edit">{{a.name}}</a></td><td class="num">{{a.protection}}</td><td class="num">{{a.rad}}</td><td class="num">{{a.tl}}</td><td class="num">{{a.weight}}</td>
+              <td class="{{#if a.lacking}}bad{{/if}}">{{a.requires}}</td>
+              <td>{{> "modules/traveller-theme/templates/dossier-state.hbs" item=a edit=../tt.edit}}</td>
+            </tr>
+            {{/each}}
+          </table>
+          {{else}}<div class="tt-empty">{{localize 'TT.Sheet.NoArmour'}}</div>{{/if}}
+        </section>
+
+        <section class="tt-tbl">
+          <h2>{{localize 'TT.Sheet.Equipment'}} {{#if tt.edit}}<a class="item-create" data-type="item"><i class="fas fa-plus"></i> {{localize 'TT.Sheet.Add'}}</a>{{/if}}</h2>
+          {{#if tt.gear.length}}
+          <table>
+            <tr><th>{{localize 'TT.Sheet.Item'}}</th><th class="num">{{localize 'TT.Sheet.Qty'}}</th><th class="num">TL</th><th class="num">kg</th><th>{{localize 'TT.Sheet.State'}}</th></tr>
+            {{#each tt.gear as |g|}}
+            <tr class="item {{g.state.key}}" data-item-id="{{g.id}}">
+              <td class="nm"><a class="item-edit">{{g.name}}</a></td><td class="num">{{g.qty}}</td><td class="num">{{g.tl}}</td><td class="num">{{g.weight}}</td>
+              <td>{{> "modules/traveller-theme/templates/dossier-state.hbs" item=g edit=../tt.edit}}</td>
+            </tr>
+            {{/each}}
+          </table>
+          {{else}}<div class="tt-empty">{{localize 'TT.Sheet.NoGear'}}</div>{{/if}}
+        </section>
+
+        <section class="tt-tbl">
+          <h2>{{localize 'TT.Sheet.Augments'}}</h2>
+          {{#if tt.augments.length}}
+            <table>{{#each tt.augments as |g|}}<tr class="item" data-item-id="{{g.id}}"><td class="nm"><a class="item-edit">{{g.name}}</a></td><td class="num">TL {{g.tl}}</td>{{#if ../tt.edit}}<td class="num"><a class="item-delete"><i class="fas fa-trash"></i></a></td>{{/if}}</tr>{{/each}}</table>
+          {{else}}<div class="tt-empty">{{localize 'TT.Sheet.NoAugments'}}</div>{{/if}}
+        </section>
+        <p class="tt-note">{{localize 'TT.Sheet.GearNote'}}</p>
+      </div>
+
+      {{> "modules/traveller-theme/templates/dossier-record.hbs"}}
+    </section>
+  </main>
+</div>
+</form>

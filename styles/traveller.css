@@ -1,0 +1,367 @@
+/* Traveller Theme: Astrogation. The UI as a subsector chart.
+   Every rule is scoped to body.tt-theme (the per-user setting) and to the dark scheme,
+   so switching it off, or using the light scheme, leaves stock Foundry untouched.
+   Core paints almost everything from its palette primitives, so those carry most of the theme. */
+
+/* ---------- Chart palette ---------- */
+body.tt-theme.theme-dark {
+  --tt-void: #08111e;
+  --tt-ground: #0d1a2b;
+  --tt-panel: #142740;
+  --tt-panel-2: #1b3352;
+  --tt-line: #2b4769;
+  --tt-line-soft: rgb(120 170 220 / 0.16);
+  --tt-ink: #d7e6f3;
+  --tt-ink-2: #aac1d7;
+  --tt-ink-3: #8199b2;
+  --tt-route: #6fb3ea;
+  --tt-route-deep: #1f4c7a;
+  --tt-amber: #ffc23d;
+  --tt-red: #ef5a5f;
+  --tt-green: #4fc790;
+  --tt-hatch: repeating-linear-gradient(135deg, rgb(170 200 230 / 0.07) 0 5px, transparent 5px 11px);
+  /* Flat-top hex grid, one tile. Kept faint: it's chart paper, not decoration. */
+  --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%236fb3ea' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
+  --tt-route-dash: repeating-linear-gradient(90deg, var(--tt-line) 0 6px, transparent 6px 10px);
+
+  /* Core primitives */
+  --color-cool-5: #0d1a2b;
+  --color-cool-5-25: rgb(13 26 43 / 0.25);
+  --color-cool-5-50: rgb(13 26 43 / 0.5);
+  --color-cool-5-75: rgb(13 26 43 / 0.75);
+  --color-cool-5-90: rgb(13 26 43 / 0.94);
+  --color-cool-4: #172c47;
+  --color-cool-3: #2b4769;
+  --color-warm-1: #ffc23d;
+  --color-warm-2: #1f4c7a;
+  --color-warm-3: #12345a;
+  --color-light-1: #eef5fb;
+  --color-light-2: #d7e6f3;
+  --color-light-3: #bcd0e2;
+  --color-light-4: #9fb6cc;
+  --color-light-5: #8199b2;
+  --color-light-6: #5f7a96;
+  --color-text-accent: var(--tt-route);
+  --color-text-hyperlink: var(--tt-route);
+  --color-shadow-primary: var(--tt-route-deep);
+  --color-shadow-highlight: var(--tt-route);
+  --color-border-highlight: var(--tt-route);
+  --color-scrollbar: var(--tt-line);
+  --color-level-error: var(--tt-red);
+  --color-level-success: var(--tt-green);
+  --color-level-warning: var(--tt-amber);
+
+  /* Type: one family on a strict scale; tabular figures everywhere numbers appear */
+  --font-sans: "Barlow", ui-sans-serif, sans-serif;
+  --font-body: var(--font-sans);
+  --font-primary: var(--font-sans);
+  --font-blockquote: var(--font-sans);
+  --font-monospace: "JetBrains Mono", ui-monospace, monospace;
+  --font-h1: "Barlow Semi Condensed", var(--font-sans);
+  --font-h2: "Barlow Semi Condensed", var(--font-sans);
+  --font-h3: "Barlow", var(--font-sans);
+  --font-h4: var(--font-h1);
+  --font-h5: var(--font-h2);
+  --font-h6: var(--font-h3);
+  --font-h1-size: var(--font-size-36);
+  --font-h2-size: var(--font-size-28);
+  --font-h3-size: var(--font-size-20);
+  --font-h4-size: var(--font-size-18);
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* Theme-level variables are re-declared by core on body and on every .themed element, so we follow it there. */
+body.tt-theme.theme-dark,
+body.tt-theme .themed.theme-dark {
+  --color-text-emphatic: var(--color-light-1);
+  --color-text-primary: var(--color-light-2);
+  --color-text-secondary: var(--color-light-3);
+  --color-text-subtle: var(--color-light-5);
+  --color-text-selection: var(--tt-void);
+  --color-text-selection-bg: var(--tt-route);
+  --hr-gradient: var(--tt-route-dash);
+  --sidebar-background: rgb(13 26 43 / 0.94);
+  --sidebar-separator: 1px solid var(--tt-line);
+  --sidebar-entry-hover-bg: var(--tt-line-soft);
+  --table-background-color: rgb(13 26 43 / 0.5);
+  --table-header-bg-color: var(--tt-panel-2);
+  --table-header-border-color: var(--tt-line);
+  --table-row-color-even: rgb(120 170 220 / 0.05);
+  --table-row-color-highlight: var(--tt-panel-2);
+  --content-link-background: var(--tt-panel);
+  --content-link-border-color: var(--tt-line);
+  --content-link-icon-color: var(--tt-route);
+  --content-link-text-color: var(--tt-ink);
+}
+
+body.tt-theme.theme-dark .application,
+body.tt-theme .themed.theme-dark.application,
+body.tt-theme .themed.theme-dark .application {
+  --background: rgb(13 26 43 / 0.96);
+  --color-header-background: var(--tt-void);
+  --color-border: var(--tt-line);
+  --color-tabs-border: var(--tt-line);
+  --color-fieldset-border: var(--tt-line);
+  --color-form-label: var(--tt-ink-2);
+  --color-form-label-hover: var(--tt-ink);
+  --color-form-hint: var(--tt-ink-3);
+  --color-data-border: var(--tt-line);
+  --color-data-background: var(--tt-panel);
+}
+
+/* Inputs and buttons: chart panels, route-blue hover. Amber stays reserved for "here". */
+body.tt-theme.theme-dark :is(input, select, textarea, formula-input, color-picker, file-picker, document-tags, string-tags, code-mirror),
+body.tt-theme .themed.theme-dark :is(input, select, textarea, formula-input, color-picker, file-picker, document-tags, string-tags, code-mirror) {
+  --input-background-color: var(--tt-panel);
+  --input-border-color: var(--tt-line);
+  --input-text-color: var(--tt-ink);
+  --input-placeholder-color: var(--tt-ink-3);
+  --input-focus-outline-color: var(--tt-route);
+}
+body.tt-theme.theme-dark :is(button, a.button, kbd),
+body.tt-theme .themed.theme-dark :is(button, a.button, kbd) {
+  --button-background-color: var(--tt-panel);
+  --button-border-color: var(--tt-line);
+  --button-text-color: var(--tt-ink);
+  --button-hover-background-color: var(--tt-route-deep);
+  --button-hover-border-color: var(--tt-route);
+  --button-hover-text-color: var(--color-light-1);
+  --button-focus-outline-color: var(--tt-route);
+}
+body.tt-theme.theme-dark :is(button, a.button).bright,
+body.tt-theme .themed.theme-dark :is(button, a.button).bright {
+  --button-background-color: var(--tt-route-deep);
+  --button-border-color: var(--tt-route);
+  --button-text-color: var(--color-light-1);
+  --button-hover-background-color: #2a64a0;
+  --button-hover-border-color: var(--color-light-2);
+  --button-hover-text-color: #fff;
+}
+body.tt-theme.theme-dark :is(.ui-control, .placeable-hud),
+body.tt-theme .themed.theme-dark :is(.ui-control, .placeable-hud) {
+  --control-bg-color: rgb(13 26 43 / 0.85);
+  --control-border-color: var(--tt-line);
+  --control-icon-color: var(--tt-ink-2);
+  --control-hover-bg-color: var(--tt-panel-2);
+  --control-hover-border-color: var(--tt-route);
+  --control-hover-icon-color: var(--color-light-1);
+  --control-active-bg-color: var(--tt-ground);
+  --control-active-border-color: var(--tt-amber);
+  --control-active-icon-color: var(--tt-amber);
+  --control-button-border-color: var(--tt-route);
+  --control-button-hover-bg-color: var(--tt-route-deep);
+  --toggle-bg-color: var(--tt-panel);
+  --toggle-border-color: var(--tt-route);
+  --toggle-active-bg-color: var(--tt-route-deep);
+  --toggle-active-border-color: var(--tt-route);
+}
+
+/* ---------- Browser surfaces ---------- */
+body.tt-theme.theme-dark {
+  caret-color: var(--tt-route);
+  accent-color: var(--tt-route);
+}
+body.tt-theme.theme-dark :focus-visible {
+  outline-color: var(--tt-route);
+}
+
+/* ---------- Window frame: chart header on hex paper ---------- */
+body.tt-theme.theme-dark :is(.application, .window-app) .window-header {
+  background: var(--tt-hex) 0 0 / 30px 17.32px, var(--tt-void);
+  border-bottom: 1px solid var(--tt-line);
+  font-family: "Barlow Semi Condensed", var(--font-sans);
+  font-weight: 600;
+  font-size: var(--font-size-13);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+body.tt-theme.theme-dark :is(.application, .window-app) .window-header .window-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--tt-ink-2);
+}
+/* Signature: a world marker before every title; ringed in amber on the window you're working in. */
+body.tt-theme.theme-dark :is(.application, .window-app) .window-header .window-title::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--tt-line);
+  box-shadow: 0 0 0 2px var(--tt-void), 0 0 0 3px transparent;
+  transition: box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms;
+}
+body.tt-theme.theme-dark :is(.application, .window-app):focus-within .window-header .window-title {
+  color: var(--color-light-1);
+}
+body.tt-theme.theme-dark :is(.application, .window-app):focus-within .window-header .window-title::before {
+  background: var(--tt-ink);
+  box-shadow: 0 0 0 2px var(--tt-void), 0 0 0 3.5px var(--tt-amber);
+}
+body.tt-theme.theme-dark :is(.application, .window-app) {
+  border: 1px solid var(--tt-line);
+  box-shadow: 0 12px 32px rgb(2 6 14 / 0.55), 0 2px 6px rgb(2 6 14 / 0.4);
+}
+
+/* ---------- Headings: chart labels ---------- */
+body.tt-theme.theme-dark :is(.application, #interface) :is(h1, h2, h4) {
+  letter-spacing: 0.01em;
+}
+body.tt-theme.theme-dark :is(.application, #interface) :is(h2, h3) {
+  border-bottom-color: var(--tt-line);
+}
+body.tt-theme.theme-dark :is(.application, #interface) legend {
+  font-family: "Barlow Semi Condensed", var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tt-ink-2);
+}
+
+/* ---------- Tabs: the active tab gets the world marker ---------- */
+body.tt-theme.theme-dark nav.tabs:not(#sidebar-tabs) [data-tab]:not([class*="fa-"]) {
+  font-family: "Barlow Semi Condensed", var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tt-ink-3);
+}
+body.tt-theme.theme-dark nav.tabs:not(#sidebar-tabs) [data-tab]:hover {
+  color: var(--tt-ink);
+}
+body.tt-theme.theme-dark nav.tabs:not(#sidebar-tabs) [data-tab].active {
+  color: var(--color-light-1);
+  text-shadow: none;
+}
+body.tt-theme.theme-dark nav.tabs:not(.vertical, #sidebar-tabs, .tt-tabs) [data-tab].active {
+  position: relative;
+}
+/* Positioned outside the label so it never changes how a system lays out its tabs */
+body.tt-theme.theme-dark nav.tabs:not(.vertical, #sidebar-tabs, .tt-tabs) [data-tab].active::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 50%;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: -0.2rem;
+  border-radius: 50%;
+  background: var(--tt-ink);
+  box-shadow: 0 0 0 1.5px var(--tt-ground), 0 0 0 3px var(--tt-amber);
+}
+
+/* ---------- Sidebar ---------- */
+body.tt-theme.theme-dark #sidebar .sidebar-tab {
+  border: 1px solid var(--tt-line);
+  border-right: none;
+}
+body.tt-theme.theme-dark #sidebar :is(.directory-header, .tab-header) {
+  background: var(--tt-hex) 0 0 / 30px 17.32px;
+}
+body.tt-theme.theme-dark .directory .directory-item.folder > .folder-header {
+  font-family: "Barlow Semi Condensed", var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Combat: the current combatant is ringed ---------- */
+body.tt-theme.theme-dark .combat-sidebar .combat-tracker .combatant.active {
+  background: rgb(255 194 61 / 0.08);
+}
+body.tt-theme.theme-dark .combat-sidebar .combat-tracker .combatant.active::before {
+  border-color: var(--tt-amber);
+}
+
+/* ---------- Chat: messages are log entries on the chart, not parchment ---------- */
+body.tt-theme.theme-dark .chat-message {
+  --chat-message-background: var(--tt-panel);
+  --chat-message-border-color: var(--tt-line);
+  --color-whisper-background: var(--tt-hatch), var(--tt-panel);
+  --color-whisper-border: var(--tt-line);
+  --color-blind-background: var(--tt-hatch), var(--tt-ground);
+  --color-blind-border: var(--tt-route-deep);
+  --color-emote-background: var(--tt-ground);
+  --color-emote-border: var(--tt-line);
+  color: var(--tt-ink);
+  border-width: 1px;
+  border-radius: 4px;
+}
+body.tt-theme.theme-dark .chat-message .message-header {
+  color: var(--tt-ink-3);
+}
+body.tt-theme.theme-dark .chat-message .message-header .message-sender {
+  font-family: "Barlow Semi Condensed", var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tt-ink);
+}
+body.tt-theme.theme-dark .chat-message .message-header .whisper-to {
+  color: var(--tt-ink-3);
+}
+body.tt-theme.theme-dark .chat-message :is(.dice-roll .dice-total, .dice-formula, .dice-tooltip .part-total) {
+  background: var(--tt-ground);
+  border-color: var(--tt-line);
+  color: var(--tt-ink);
+  box-shadow: none;
+}
+body.tt-theme.theme-dark .chat-message .dice-roll .dice-formula {
+  font-family: var(--font-monospace);
+  font-size: var(--font-size-12);
+}
+body.tt-theme.theme-dark .chat-message .dice-roll .dice-total {
+  font-size: var(--font-size-20);
+  font-weight: 600;
+}
+body.tt-theme.theme-dark .chat-message .dice-roll .dice-total.critical { color: var(--tt-green); }
+body.tt-theme.theme-dark .chat-message .dice-roll .dice-total.fumble { color: var(--tt-red); }
+
+/* ---------- Journals: GM-only content is hatched, not tinted ---------- */
+body.tt-theme.theme-dark section.secret {
+  --color-secret-bg: transparent;
+  --color-revealed-bg: transparent;
+  --color-secret-border: var(--tt-line);
+  background-image: var(--tt-hatch);
+}
+body.tt-theme.theme-dark section.secret.revealed {
+  background-image: none;
+  border-style: dashed;
+}
+body.tt-theme.theme-dark :is(.journal-entry-page, .editor-content) :is(h1, h2, h3) {
+  color: var(--color-light-1);
+}
+body.tt-theme.theme-dark :is(.journal-entry-page, .editor-content) code {
+  font-family: var(--font-monospace);
+}
+
+/* ---------- Players, hotbar, scene navigation ---------- */
+body.tt-theme.theme-dark #players {
+  --background-color: rgb(13 26 43 / 0.85);
+  --border-color: var(--tt-line);
+  --player-name-self-color: var(--tt-ink);
+  --player-name-idle-color: var(--tt-ink-3);
+}
+body.tt-theme.theme-dark #hotbar {
+  --slot-color: rgb(13 26 43 / 0.9);
+  --key-bg-color-empty: var(--tt-ground);
+  --key-bg-color-full: var(--tt-panel-2);
+  --key-text-color: var(--tt-ink-2);
+  --page-control-color: var(--tt-ground);
+}
+body.tt-theme.theme-dark #scene-navigation .scene {
+  font-family: "Barlow Semi Condensed", var(--font-sans);
+  letter-spacing: 0.03em;
+}
+body.tt-theme.theme-dark #scene-navigation .scene.view {
+  box-shadow: inset 0 0 0 1px var(--tt-amber);
+}
+
+@media (prefers-reduced-transparency) {
+  body.tt-theme.theme-dark .application { --background: var(--tt-ground); }
+}
+@media (prefers-reduced-motion) {
+  body.tt-theme.theme-dark :is(.application, .window-app) .window-header .window-title::before { transition: none; }
+}

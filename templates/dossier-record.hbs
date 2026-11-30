@@ -1,0 +1,33 @@
+{{!-- Finance, Record (biography + career history) and Settings keep the MgT2e system's own fields and partials. --}}
+<div class="tab tt-finance" data-group="primary" data-tab="finance">
+  <div class="tt-fields">
+    <label>{{localize 'MGT2.Finance.Cash'}}<input class="credits" name="system.finance.cash" type="text" value="{{system.finance.cash}}"></label>
+    <label>{{localize 'MGT2.Finance.Pension'}}<input class="credits" name="system.finance.pension" type="text" value="{{system.finance.pension}}"></label>
+    <label>{{localize 'MGT2.Finance.OtherIncome'}}<input class="credits" name="system.finance.otherIncome" type="text" value="{{system.finance.otherIncome}}"></label>
+    <label>{{localize 'MGT2.Finance.MedicalDebt'}}<input class="credits" name="system.finance.medicalDebt" type="text" value="{{system.finance.medicalDebt}}"></label>
+    <label>{{localize 'MGT2.Finance.Mortgage'}}<input class="credits" name="system.finance.mortgage" type="text" value="{{system.finance.mortgage}}"></label>
+    <label>{{localize 'MGT2.Finance.LivingCosts'}}<input class="credits" name="system.finance.livingCosts" type="text" value="{{system.finance.livingCosts}}"></label>
+  </div>
+  <h3 class="tt-cap">{{localize 'MGT2.Finance.Notes'}}</h3>
+  <section class="tt-editor">{{editor enrichedFinanceDescription target="system.finance.description" button=true editable=editable}}</section>
+</div>
+
+<div class="tab tt-record" data-group="primary" data-tab="record">
+  <div class="tt-fields">
+    <label>{{localize 'MGT2.TravellerSheet.Height'}}<input type="text" name="system.sophont.height" value="{{system.sophont.height}}" data-dtype="Number"></label>
+    <label>{{localize 'MGT2.TravellerSheet.Weight'}}<input type="text" name="system.sophont.weight" value="{{system.sophont.weight}}" data-dtype="Number"></label>
+    <label>{{localize 'MGT2.TravellerSheet.Gender'}}<input type="text" name="system.sophont.gender" value="{{system.sophont.gender}}"></label>
+    <label>{{localize 'MGT2.TravellerSheet.Rads'}}<input type="text" name="system.rads" value="{{system.rads}}" data-dtype="Number"></label>
+  </div>
+  <section class="tt-editor">{{editor enrichedDescription target="system.description" button=true editable=editable}}</section>
+  {{#if (isObserver .)}}
+    <h3 class="tt-cap">{{localize 'MGT2.TravellerSheet.History'}}</h3>
+    <section class="tt-history">{{> "systems/mgt2e/templates/actor/parts/actor-terms.html"}}</section>
+  {{/if}}
+</div>
+
+{{#if tt.canEdit}}
+<section class="tab tt-settings flexcol" data-group="primary" data-tab="settings">
+  {{> "systems/mgt2e/templates/actor/parts/actor-settings.html"}}
+</section>
+{{/if}}

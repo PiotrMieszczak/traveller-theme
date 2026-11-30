@@ -1,0 +1,36 @@
+{
+  "id": "traveller-theme",
+  "title": "Traveller Theme: Astrogation",
+  "description": "A Traveller interface for Foundry VTT: the UI as a subsector astrogation chart. Restyles the core UI and Mongoose Traveller 2e sheets. Each user can switch it on or off.",
+  "version": "0.2.0",
+  "authors": [
+    {
+      "name": "Piotr Mieszczak"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/fonts.css",
+    "styles/traveller.css",
+    "styles/mgt2e.css",
+    "styles/dossier.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "pl",
+      "name": "Polski",
+      "path": "lang/pl.json"
+    }
+  ]
+}

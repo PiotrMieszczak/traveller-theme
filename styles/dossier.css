@@ -1,0 +1,143 @@
+/* Traveller Dossier sheet (MgT2e). Self-contained: it does not depend on the UI theme being on. */
+.tt-dossier {
+  --void: #08111e; --ground: #0d1a2b; --panel: #13243b; --panel2: #1a3150; --line: #28446a; --soft: rgb(40 68 106 / .5);
+  --ink: #dbe8f4; --ink2: #a9c0d6; --ink3: #8199b2; --dim: #6c84a0; --route: #6fb3ea; --red: #ef5a5f;
+  --band: #1f4c7a; --band-ink: #eef5fb; --band-deep: #14365a; --band-soft: #c9dcee;
+  --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%236fb3ea' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E");
+}
+/* Faction themes: band, its ink, the deeper shade for hurt rows, and the soft ink. Every text pair is AA. */
+.tt-dossier .tt-th-astro  { --band: #1f4c7a; --band-ink: #eef5fb; --band-deep: #14365a; --band-soft: #c9dcee; }
+.tt-dossier .tt-th-trader { --band: #b8430f; --band-ink: #fff7f0; --band-deep: #7a2c08; --band-soft: #f6d9c8; }
+.tt-dossier .tt-th-navy   { --band: #a3192a; --band-ink: #fff3f0; --band-deep: #6f0f1b; --band-soft: #f5d3d3; }
+.tt-dossier .tt-th-drinax { --band: #5a3a8c; --band-ink: #f6f0ff; --band-deep: #3c2563; --band-soft: #ddd0f2; }
+.tt-dossier .tt-th-aslan  { --band: #b8842a; --band-ink: #1a1206; --band-deep: #5e4210; --band-soft: #f6e6c6; }
+
+.tt-dossier .window-content { padding: 0; background: var(--ground); color: var(--ink); overflow: hidden; }
+.tt-dossier form.tt-sheet { height: 100%; font: 15px/1.35 "Barlow", var(--font-sans, sans-serif); font-variant-numeric: tabular-nums; color: var(--ink); }
+.tt-dossier .tt-wrap { display: grid; grid-template-columns: 204px 1fr; height: 100%; }
+.tt-dossier .rollable { cursor: pointer; }
+.tt-dossier .tt-cap { font: 600 13px "Barlow Semi Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.tt-dossier input { font-family: inherit; }
+
+/* Spine */
+.tt-dossier .tt-spine { background: var(--band); color: var(--band-ink); display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+.tt-dossier .tt-por { width: 100%; height: 150px; object-fit: cover; object-position: top; border: 0; border-bottom: 3px solid var(--band-deep); background: var(--void); display: block; }
+.tt-dossier .tt-id { padding: 12px 16px 10px; display: flex; flex-direction: column; gap: 4px; }
+.tt-dossier .tt-id h1 { margin: 0; border: 0; font: 600 28px/1.02 "Barlow Semi Condensed", sans-serif; text-transform: uppercase; color: inherit; overflow-wrap: anywhere; }
+.tt-dossier .tt-post { font: 600 15px "Barlow Semi Condensed", sans-serif; letter-spacing: .04em; }
+.tt-dossier .tt-id p { margin: 0; font: 500 14px/1.35 "Barlow Semi Condensed", sans-serif; }
+.tt-dossier .tt-id input, .tt-dossier .tt-foot input { width: 100%; height: 26px; background: rgb(0 0 0 / .22); border: 1px solid rgb(255 255 255 / .35); color: var(--band-ink); padding: 0 6px; }
+.tt-dossier .tt-id input::placeholder, .tt-dossier .tt-foot input::placeholder { color: var(--band-soft); opacity: .8; }
+.tt-dossier .tt-id .tt-name-in { height: 34px; font: 600 22px "Barlow Semi Condensed", sans-serif; text-transform: uppercase; }
+.tt-dossier .tt-id-row { display: flex; gap: 4px; }
+.tt-dossier .tt-upp { margin: 0 16px; padding: 7px 0; border-top: 1px solid color-mix(in srgb, var(--band-ink) 30%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--band-ink) 30%, transparent); display: flex; justify-content: space-between; align-items: baseline; }
+.tt-dossier .tt-upp b { font: 400 24px "JetBrains Mono", monospace; letter-spacing: .06em; }
+.tt-dossier .tt-upp span { font: 600 11px "Barlow Semi Condensed", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.tt-dossier .tt-chars { padding: 6px 0; }
+.tt-dossier .tt-c { display: grid; grid-template-columns: 40px 1fr 34px; align-items: center; gap: 6px; padding: 6px 16px; }
+.tt-dossier .tt-c:hover { background: color-mix(in srgb, var(--band-deep) 55%, transparent); }
+.tt-dossier .tt-k { font: 600 13px "Barlow Semi Condensed", sans-serif; letter-spacing: .1em; color: inherit; }
+.tt-dossier .tt-v { font: 600 19px "Barlow", sans-serif; }
+.tt-dossier .tt-v small { font: 500 12px "Barlow", sans-serif; }
+.tt-dossier .tt-v em { font: 600 13px "JetBrains Mono", monospace; font-style: normal; color: var(--band-soft); }
+.tt-dossier .tt-cv input { width: 56px; height: 26px; background: rgb(0 0 0 / .22); border: 1px solid rgb(255 255 255 / .35); color: var(--band-ink); text-align: center; }
+.tt-dossier .tt-dm { font: 600 14px "JetBrains Mono", monospace; text-align: right; }
+.tt-dossier .tt-trk { display: flex; gap: 2px; height: 5px; margin-top: 3px; cursor: pointer; }
+.tt-dossier .tt-trk i { flex: 1; background: var(--band-ink); opacity: .8; }
+.tt-dossier .tt-trk i.x { opacity: 1; background: none; box-shadow: inset 0 0 0 1px var(--band-ink); }
+.tt-dossier .tt-c.hurt { background: var(--band-deep); }
+.tt-dossier .tt-foot { margin-top: auto; padding: 10px 16px; border-top: 1px solid color-mix(in srgb, var(--band-ink) 30%, transparent); font: 500 13px "Barlow Semi Condensed", sans-serif; }
+
+/* Main */
+.tt-dossier .tt-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.tt-dossier .tt-vit { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); flex: none; }
+.tt-dossier .tt-vit > div { background: var(--panel); padding: 8px 12px; }
+.tt-dossier .tt-vit .edit-dmg, .tt-dossier .tt-vit .dodgeRoll { cursor: pointer; }
+.tt-dossier .tt-vit .edit-dmg:hover, .tt-dossier .tt-vit .dodgeRoll:hover { background: var(--panel2); }
+.tt-dossier .tt-vit small { display: block; font: 600 11px "Barlow Semi Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); }
+.tt-dossier .tt-vit b { font: 600 20px "Barlow", sans-serif; }
+.tt-dossier .tt-vit b small { display: inline; font: 500 13px "Barlow", sans-serif; letter-spacing: 0; text-transform: none; }
+.tt-dossier .tt-vit .bad b { color: var(--red); }
+.tt-dossier .tt-tabs { display: flex; flex: none; justify-content: flex-start; gap: 0; margin: 0; padding: 0; line-height: normal; border: 0; border-bottom: 1px solid var(--line); background: var(--void); }
+.tt-dossier .tt-tabs .item { padding: 9px 16px; font: 600 13px "Barlow Semi Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); text-shadow: none; }
+.tt-dossier .tt-tabs .item:hover { color: var(--ink); }
+.tt-dossier .tt-tabs .item.active { color: var(--ink); box-shadow: inset 0 -3px 0 var(--band); text-decoration: none; }
+.tt-dossier .tt-tabs .item.active::before { content: none; }
+.tt-dossier .tt-tabs .tt-tab-end { margin-left: auto; }
+.tt-dossier .tt-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; background: var(--tt-hex) 0 0 / 30px 17.32px, var(--ground); }
+.tt-dossier .tt-note { font-size: 12px; color: var(--dim); margin: 10px 0 0; }
+
+/* Skills */
+.tt-dossier .tt-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.tt-dossier .tt-filter { flex: 1; height: 30px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); padding: 0 10px; font-size: 14px; }
+.tt-dossier .tt-filter:focus { border-color: var(--route); outline: none; }
+.tt-dossier .tt-seg { display: flex; border: 1px solid var(--line); }
+.tt-dossier .tt-seg button { all: unset; cursor: pointer; padding: 5px 10px; font: 600 12px "Barlow Semi Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+.tt-dossier .tt-seg button.on { background: var(--panel2); color: var(--ink); }
+.tt-dossier .tt-seg button:focus-visible { outline: 2px solid var(--route); }
+.tt-dossier .tt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start; }
+.tt-dossier .tt-list { background: var(--panel); border: 1px solid var(--line); }
+.tt-dossier .tt-sk { display: grid; grid-template-columns: 14px 1fr 26px 52px; gap: 6px; align-items: center; min-height: 26px; padding: 0 10px; border-bottom: 1px solid var(--soft); }
+.tt-dossier .tt-sk:last-child { border-bottom: 0; }
+.tt-dossier .tt-sk[hidden] { display: none; }
+.tt-dossier .tt-sk.rollable:hover { background: var(--panel2); box-shadow: inset 3px 0 0 var(--band); }
+.tt-dossier .tt-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tt-dossier .tt-n small { color: var(--ink3); font-size: 13px; }
+.tt-dossier .tt-lv { font: 600 14px "JetBrains Mono", monospace; text-align: right; }
+.tt-dossier .tt-chk { font: 500 13px "JetBrains Mono", monospace; text-align: right; }
+.tt-dossier .tt-sk.un .tt-n, .tt-dossier .tt-sk.un .tt-chk, .tt-dossier .tt-sk.un .tt-lv { color: var(--dim); }
+.tt-dossier .tt-sk.tr .tt-n { font-weight: 600; }
+.tt-dossier .tt-sk.sp { padding-left: 26px; background: rgb(8 17 30 / .4); }
+.tt-dossier .tt-sk.sp .tt-n { font-size: 14px; color: var(--ink2); font-weight: 400; }
+.tt-dossier .tt-sk.sp.tr .tt-n { color: var(--ink); font-weight: 600; }
+.tt-dossier .tt-spec-toggle { all: unset; cursor: pointer; color: var(--ink3); width: 14px; text-align: center; }
+.tt-dossier .tt-spec-toggle:hover, .tt-dossier .tt-spec-toggle:focus-visible { color: var(--ink); outline: none; }
+.tt-dossier .tt-sk input[type="checkbox"] { margin: 0; justify-self: end; }
+.tt-dossier .tt-lv-in { width: 48px; height: 22px; background: var(--void); border: 1px solid var(--line); color: var(--ink); text-align: center; }
+.tt-dossier .tt-editing .tt-sk { grid-template-columns: 14px 1fr 26px 52px; }
+
+/* Gear */
+.tt-dossier .tt-load { background: var(--panel); border: 1px solid var(--line); padding: 10px 12px; margin-bottom: 12px; }
+.tt-dossier .tt-load .tt-row { display: flex; justify-content: space-between; align-items: baseline; color: var(--ink2); }
+.tt-dossier .tt-load .tt-row b { color: var(--ink); }
+.tt-dossier .tt-load.bad .tt-row b { color: var(--red); }
+.tt-dossier .tt-meter { position: relative; height: 8px; background: var(--void); margin: 8px 0 4px; }
+.tt-dossier .tt-meter i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--route); }
+.tt-dossier .tt-load.bad .tt-meter i { background: var(--red); }
+.tt-dossier .tt-meter u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink2); }
+.tt-dossier .tt-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink3); }
+.tt-dossier .tt-tbl { background: var(--panel); border: 1px solid var(--line); margin-bottom: 12px; }
+.tt-dossier .tt-tbl h2 { display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 6px 12px; background: var(--panel2); border: 0; border-bottom: 1px solid var(--line); font: 600 13px "Barlow Semi Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.tt-dossier .tt-tbl h2 em { font: 500 12px "Barlow", sans-serif; font-style: normal; letter-spacing: 0; text-transform: none; color: var(--ink3); }
+.tt-dossier .tt-tbl h2 a { margin-left: auto; font-size: 12px; color: var(--route); }
+.tt-dossier table { width: 100%; border-collapse: collapse; margin: 0; background: none; border: 0; }
+.tt-dossier tr { background: none !important; }
+.tt-dossier th { text-align: left; font: 600 11px "Barlow Semi Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); padding: 6px 8px; border-bottom: 1px solid var(--line); background: none; }
+.tt-dossier td { padding: 6px 8px; border-bottom: 1px solid var(--soft); font-size: 14px; color: var(--ink); vertical-align: middle; }
+.tt-dossier tr:last-child td { border-bottom: 0; }
+.tt-dossier td.num, .tt-dossier th.num { text-align: right; white-space: nowrap; }
+.tt-dossier td.num { font: 500 13px "JetBrains Mono", monospace; }
+.tt-dossier td.nm { min-width: 190px; }
+.tt-dossier td.nm a { font-weight: 600; color: var(--ink); }
+.tt-dossier td.nm .sub { display: block; font-size: 12px; color: var(--ink3); }
+.tt-dossier td.bad { color: var(--red); }
+.tt-dossier tr.owned td { color: var(--dim); }
+.tt-dossier tr.owned td.nm a { color: var(--ink2); }
+.tt-dossier .tt-states { display: inline-flex; border: 1px solid var(--line); }
+.tt-dossier .tt-states button { all: unset; cursor: pointer; padding: 2px 6px; font: 600 11px "Barlow Semi Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.tt-dossier .tt-states button:hover { color: var(--ink); }
+.tt-dossier .tt-states button.on { background: var(--panel2); color: var(--route); }
+.tt-dossier .tt-states button:focus-visible { outline: 2px solid var(--route); }
+.tt-dossier .tt-del { margin-left: 6px; color: var(--ink3); }
+.tt-dossier .tt-roll { display: inline-flex; align-items: center; gap: 5px; font: 600 13px "JetBrains Mono", monospace; color: var(--ink); background: var(--void); border: 1px solid var(--line); padding: 3px 8px; white-space: nowrap; }
+.tt-dossier .tt-roll i { color: var(--route); }
+.tt-dossier .tt-roll:hover { border-color: var(--route); text-shadow: none; }
+.tt-dossier .tt-empty { padding: 10px 12px; color: var(--ink3); font-size: 14px; }
+
+/* Finance and Record */
+.tt-dossier .tt-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; margin-bottom: 14px; }
+.tt-dossier .tt-fields label { display: flex; flex-direction: column; gap: 4px; font: 600 11px "Barlow Semi Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); }
+.tt-dossier .tt-fields input { height: 30px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); padding: 0 8px; font: 500 15px "Barlow", sans-serif; letter-spacing: 0; text-transform: none; }
+.tt-dossier .tt-editor { background: var(--panel); border: 1px solid var(--line); min-height: 160px; padding: 8px 12px; color: var(--ink); }
+.tt-dossier .tt-finance h3, .tt-dossier .tt-record h3 { margin: 14px 0 6px; border: 0; color: var(--ink2); }
+.tt-dossier .tt-history { color: var(--ink); }
