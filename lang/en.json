@@ -1,6 +1,7 @@
 {
   "TT.Setting.name": "Traveller theme",
   "TT.Setting.hint": "Show the interface as an astrogation chart. Applies when the Applications and Interface color schemes are both set to Dark.",
+  "TT.Chat.Damage": "Damage",
   "TT.Sheet.Label": "Traveller Dossier",
   "TT.Sheet.Theme": "Dossier sheet colours",
   "TT.Sheet.ThemeHint": "Faction colour band for the Traveller Dossier character sheet. Each player picks their own.",
@@ -63,5 +64,15 @@
   "TT.Sheet.Equipped": "Equipped",
   "TT.Sheet.Carried": "Carried",
   "TT.Sheet.Stowed": "Stowed",
-  "TT.Sheet.EquipHint": "Ready, wear or equip"
+  "TT.Sheet.EquipHint": "Ready, wear or equip",
+  "TT.Outcome.exceptional": "Exceptional success",
+  "TT.Outcome.solid": "Solid success",
+  "TT.Outcome.success": "Success",
+  "TT.Outcome.scraped": "Scraped through",
+  "TT.Outcome.near": "Near miss",
+  "TT.Outcome.failure": "Failure",
+  "TT.Outcome.disaster": "Disaster",
+  "TT.Look.Official": "Official look",
+  "TT.Look.Traveller": "Traveller look",
+  "TT.Look.Toggle": "Switch between the official MgT2e look and the Traveller theme"
 }

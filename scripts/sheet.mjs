@@ -2,6 +2,7 @@ import { buildView, THEMES } from "./sheet-model.mjs";
 
 const ID = "traveller-theme";
 const TEMPLATE = `modules/${ID}/templates/dossier.hbs`;
+const traveller = () => game.settings.get(ID, "enabled");
 
 export function registerDossierSettings() {
   game.settings.register(ID, "sheetTheme", {
@@ -39,7 +40,25 @@ export function registerDossierSheet() {
     }
 
     get template() {
-      return TEMPLATE;
+      return this._look ? TEMPLATE : super.template;
+    }
+
+    // Each player picks the look (the theme's "enabled" setting). With it off, this sheet is
+    // MgT2e's own traveller sheet: its options, template and tabs, untouched.
+    _look = true;
+    _applyLook() {
+      const on = traveller();
+      if (on === this._look) return;
+      this._look = on;
+      const opts = on ? this.constructor.defaultOptions : Base.defaultOptions;
+      for (const k of ["classes", "tabs", "width", "height"]) this.options[k] = opts[k];
+      Object.assign(this.position, { width: opts.width, height: opts.height });
+      this._tabs = this._createTabHandlers();
+    }
+
+    render(force, options) {
+      this._applyLook();
+      return super.render(force, options);
     }
 
     _edit = false;
@@ -64,6 +83,7 @@ export function registerDossierSheet() {
 
     _getHeaderButtons() {
       const buttons = super._getHeaderButtons();
+      if (!this._look) return buttons;
       if (this.isEditable) {
         buttons.unshift({
           label: this._edit ? "TT.Sheet.Play" : "TT.Sheet.Edit",
@@ -86,6 +106,7 @@ export function registerDossierSheet() {
 
     async _render(force, options) {
       await super._render(force, options);
+      if (!this._look) return;
       // The header is rebuilt only on a full render, so keep the mode button's label honest.
       const mode = this.element?.find?.(".tt-mode");
       if (mode?.length) mode.html(`<i class="${this._edit ? "fas fa-dice" : "fas fa-pen"}"></i>${game.i18n.localize(this._edit ? "TT.Sheet.Play" : "TT.Sheet.Edit")}`);
@@ -93,6 +114,7 @@ export function registerDossierSheet() {
 
     activateListeners(html) {
       super.activateListeners(html);
+      if (!this._look) return;
       html.find(".tt-spec-toggle").on("click", (ev) => {
         ev.preventDefault();
         ev.stopPropagation();
@@ -115,5 +137,5 @@ export function registerDossierSheet() {
   }
 
   const Actors = foundry.documents.collections.Actors;
-  Actors.registerSheet(ID, TravellerDossierSheet, { types: ["traveller"], label: "TT.Sheet.Label", makeDefault: false });
+  Actors.registerSheet(ID, TravellerDossierSheet, { types: ["traveller"], label: "TT.Sheet.Label", makeDefault: true });
 }

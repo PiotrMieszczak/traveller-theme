@@ -1,0 +1,232 @@
+/* MgT2e roll cards, reorganised by scripts/chat.mjs: the result reads first, the working underneath.
+   Outcome colour is the only colour: a strip down the left edge and the verdict word. */
+
+body.tt-theme.theme-dark .tt-card {
+  --out: var(--tt-line);
+  position: relative;
+  margin: 4px 0 2px;
+  padding: 0;
+  border: 1px solid var(--tt-line);
+  border-left: 4px solid var(--out);
+  border-radius: 3px;
+  background: var(--tt-ground);
+  color: var(--tt-ink);
+  font: 14px/1.35 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+body.tt-theme.theme-dark .tt-card[data-tt-outcome="crit"]     { --out: var(--tt-amber); }
+body.tt-theme.theme-dark .tt-card[data-tt-outcome="hit"]      { --out: var(--tt-green); }
+body.tt-theme.theme-dark .tt-card[data-tt-outcome="marginal"] { --out: #d9a441; }
+body.tt-theme.theme-dark .tt-card[data-tt-outcome="miss"]     { --out: var(--tt-red); }
+
+/* Title band: weapon or skill, set like a chart label */
+body.tt-theme.theme-dark .tt-card :is(h2, h3) {
+  margin: 0;
+  padding: 6px 10px 5px;
+  border: 0;
+  background: var(--tt-panel-2);
+  color: var(--color-light-1);
+  font: 600 17px/1.15 "Barlow Semi Condensed", var(--font-sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+body.tt-theme.theme-dark .tt-card h2.tt-repeat { display: none; }
+body.tt-theme.theme-dark .tt-card .mgt2e-chat-content,
+body.tt-theme.theme-dark .tt-card > .message-content {
+  padding: 8px 10px 10px;
+  background: none;
+}
+
+/* Who and with what: small thumbnails, then a key–value list */
+body.tt-theme.theme-dark .tt-card .tt-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  align-items: center;
+}
+body.tt-theme.theme-dark .tt-card .tt-faces { display: flex; gap: 4px; }
+body.tt-theme.theme-dark .tt-card img.skillcheck-thumb {
+  float: none;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border: 1px solid var(--tt-line);
+  border-radius: 3px;
+  background: var(--tt-panel);
+}
+body.tt-theme.theme-dark .tt-card .tt-stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 8px;
+  margin: 0;
+  font-size: 12.5px;
+}
+body.tt-theme.theme-dark .tt-card .tt-stats dt {
+  color: var(--tt-ink-3);
+  font: 500 11px/1.6 "Barlow Semi Condensed", var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+body.tt-theme.theme-dark .tt-card .tt-stats dd {
+  margin: 0;
+  font: 12.5px/1.45 var(--font-monospace);
+  color: var(--tt-ink);
+}
+body.tt-theme.theme-dark .tt-card .tt-head > :not(.tt-faces, .tt-stats) { grid-column: 1 / -1; }
+
+/* The result: total in a box, verdict beside it */
+body.tt-theme.theme-dark .tt-card .tt-hero {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0 0;
+}
+body.tt-theme.theme-dark .tt-card .tt-total {
+  flex: none;
+  min-width: 52px;
+  padding: 4px 8px 3px;
+  border: 1px solid var(--out);
+  border-radius: 3px;
+  background: var(--tt-void);
+  color: var(--color-light-1);
+  font: 600 30px/1 "Barlow Semi Condensed", var(--font-sans);
+  text-align: center;
+}
+body.tt-theme.theme-dark .tt-card .tt-verdict {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+body.tt-theme.theme-dark .tt-card .tt-word {
+  color: var(--out);
+  font: 600 18px/1.1 "Barlow Semi Condensed", var(--font-sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+body.tt-theme.theme-dark .tt-card .tt-effect { font-weight: 600; color: var(--tt-ink); }
+body.tt-theme.theme-dark .tt-card :is(.tt-chain, .tt-formula, .tt-note) { color: var(--tt-ink-3); font-size: 12px; }
+body.tt-theme.theme-dark .tt-card .tt-formula { font-family: var(--font-monospace); }
+body.tt-theme.theme-dark .tt-card p.tt-note { margin: 6px 0 0; }
+
+/* Skill cards: the check text sits under the title, the hero under that */
+body.tt-theme.theme-dark .tt-card :is(.skill-text, .skill-intro, .skill-with-icon, .skill-without-icon) {
+  color: var(--tt-ink-2);
+  font-size: 13px;
+}
+body.tt-theme.theme-dark .tt-card :is(p.skill-text, p.roll-result) { margin: 0; }
+body.tt-theme.theme-dark .tt-card .skill-description { margin: 6px 0 0; color: var(--tt-ink-2); }
+body.tt-theme.theme-dark .tt-card :is(.skill-success, .skill-fail) {
+  margin: 8px 0 0;
+  padding: 6px 8px;
+  border-left: 2px solid var(--out);
+  background: var(--tt-panel);
+}
+
+/* Damage: the button names the number to apply */
+body.tt-theme.theme-dark .tt-card .damage-message { margin: 10px 0 0; cursor: grab; }
+body.tt-theme.theme-dark .tt-card :is(button.damage-button, button.damage-roll-button) {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--tt-red);
+  border-radius: 3px;
+  background: rgb(239 90 95 / 0.12);
+  color: var(--color-light-1);
+  font: 14px/1.2 var(--font-sans);
+  text-align: left;
+  box-shadow: none;
+}
+body.tt-theme.theme-dark .tt-card :is(button.damage-button, button.damage-roll-button):is(:hover, :focus-visible) {
+  background: rgb(239 90 95 / 0.24);
+  outline: 1px solid var(--tt-red);
+  outline-offset: 1px;
+}
+body.tt-theme.theme-dark .tt-card .tt-dmg-k {
+  font: 600 12px/1 "Barlow Semi Condensed", var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffb3b5;
+}
+body.tt-theme.theme-dark .tt-card .tt-dmg-v { font: 600 24px/1 "Barlow Semi Condensed", var(--font-sans); }
+body.tt-theme.theme-dark .tt-card .tt-dmg-x {
+  margin-left: auto;
+  color: var(--tt-ink-2);
+  font: 12px/1 var(--font-monospace);
+}
+
+/* Range table (shown when no range band was picked) */
+body.tt-theme.theme-dark .tt-card table {
+  margin: 8px 0 0;
+  border: 1px solid var(--tt-line);
+  background: none;
+  font-size: 12px;
+}
+body.tt-theme.theme-dark .tt-card :is(th, td) {
+  padding: 2px 4px;
+  border-color: var(--tt-line);
+  background: none;
+  color: var(--tt-ink-2);
+  text-align: center;
+}
+body.tt-theme.theme-dark .tt-card td { font-family: var(--font-monospace); color: var(--tt-ink); }
+
+/* Portrait stickers sit inside the title band's right end instead of hanging off the card */
+body.tt-theme.theme-dark .tt-card > img.chat-sticker {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  z-index: 1;
+  float: none;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border: 1px solid var(--tt-line);
+  border-radius: 3px;
+  background: var(--tt-panel);
+  object-fit: cover;
+  box-shadow: none;
+}
+body.tt-theme.theme-dark .tt-card > img.chat-sticker + img.chat-sticker { right: 38px; }
+body.tt-theme.theme-dark .tt-card:has(> img.chat-sticker) > :is(h2:not(.tt-repeat), p.mgt2e-chat-content),
+body.tt-theme.theme-dark .tt-card:has(> img.chat-sticker) > h2.tt-repeat + .mgt2e-chat-content > h3:first-child { padding-right: 42px; }
+body.tt-theme.theme-dark .tt-card:has(> img.chat-sticker + img.chat-sticker) > h2.tt-repeat + .mgt2e-chat-content > h3:first-child { padding-right: 74px; }
+
+/* Damage applied: a log line, red-ruled */
+body.tt-theme.theme-dark .tt-card.damage-update-box { --out: var(--tt-red); }
+body.tt-theme.theme-dark .tt-card.damage-update-box .mgt2e-chat-content {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: var(--tt-ink);
+}
+body.tt-theme.theme-dark .tt-card .mgt2e-chat-content > h3:first-child { margin: -8px -10px 8px; }
+
+body.tt-theme.theme-dark .tt-card .tt-range {
+  margin-left: 4px;
+  padding: 1px 5px;
+  border: 1px solid var(--tt-line);
+  border-radius: 2px;
+  color: var(--tt-ink-2);
+  font: 12px/1.4 var(--font-monospace);
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: 2px;
+}
+body.tt-theme.theme-dark .tt-card th { font-size: 11px; white-space: nowrap; }
+
+/* Older inline skill card: thumbnail beside the check text */
+body.tt-theme.theme-dark .tt-card.skill-message > .message-content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 10px;
+  align-items: center;
+}
+body.tt-theme.theme-dark .tt-card.skill-message > .message-content > :not(img, .skill-with-icon) { grid-column: 1 / -1; }
+body.tt-theme.theme-dark .tt-card :is(.skill-with-icon, .skill-without-icon) { margin: 0; padding: 0; }
+body.tt-theme.theme-dark .tt-card .skill-augment-text:empty { display: none; }

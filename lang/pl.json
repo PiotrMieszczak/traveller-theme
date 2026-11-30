@@ -1,6 +1,7 @@
 {
   "TT.Setting.name": "Motyw Traveller",
   "TT.Setting.hint": "Wyświetla interfejs jako mapę astrogacyjną. Działa, gdy schemat kolorów Aplikacji i Interfejsu jest ustawiony na Ciemny.",
+  "TT.Chat.Damage": "Obrażenia",
   "TT.Sheet.Label": "Dossier Travellera",
   "TT.Sheet.Theme": "Kolory karty Dossier",
   "TT.Sheet.ThemeHint": "Kolor frakcji na karcie postaci Dossier. Każdy gracz wybiera własny.",
@@ -63,5 +64,15 @@
   "TT.Sheet.Equipped": "Użyty",
   "TT.Sheet.Carried": "Niesiony",
   "TT.Sheet.Stowed": "Schowany",
-  "TT.Sheet.EquipHint": "Przygotuj, załóż lub użyj"
+  "TT.Sheet.EquipHint": "Przygotuj, załóż lub użyj",
+  "TT.Outcome.exceptional": "Wyjątkowy sukces",
+  "TT.Outcome.solid": "Pewny sukces",
+  "TT.Outcome.success": "Sukces",
+  "TT.Outcome.scraped": "Ledwo się udało",
+  "TT.Outcome.near": "O włos",
+  "TT.Outcome.failure": "Porażka",
+  "TT.Outcome.disaster": "Katastrofa",
+  "TT.Look.Official": "Oficjalny wygląd",
+  "TT.Look.Traveller": "Wygląd Traveller",
+  "TT.Look.Toggle": "Przełącz między oficjalnym wyglądem MgT2e a motywem Traveller"
 }

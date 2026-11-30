@@ -19,7 +19,8 @@
     "styles/fonts.css",
     "styles/traveller.css",
     "styles/mgt2e.css",
-    "styles/dossier.css"
+    "styles/dossier.css",
+    "styles/chat.css"
   ],
   "languages": [
     {

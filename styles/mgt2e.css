@@ -84,7 +84,7 @@ body.tt-theme.theme-dark.system-mgt2e :where(
   font-family: "Barlow Semi Condensed", var(--font-sans);
   letter-spacing: 0.04em;
 }
-body.tt-theme.theme-dark.system-mgt2e div.attack-message {
+body.tt-theme.theme-dark.system-mgt2e div.attack-message:not(.tt-card) {
   border-color: var(--tt-line);
 }
 body.tt-theme.theme-dark.system-mgt2e :is(div.chat-package h3, div.chat-package h4, div.chat-trade h3) {
