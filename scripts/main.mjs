@@ -1,8 +1,11 @@
 import { registerDossierSheet } from "./sheet.mjs";
 import { THEMES } from "./sheet-model.mjs";
 import { registerChatCards } from "./chat.mjs";
+import { styleImports } from "./styles.mjs";
 
 const ID = "traveller-theme";
+
+document.head.append(Object.assign(document.createElement("style"), { textContent: styleImports(import.meta.url) }));
 const CLASS = "tt-theme";
 const enabled = () => game.settings.get(ID, "enabled");
 const toggle = () => game.settings.set(ID, "enabled", !enabled());
