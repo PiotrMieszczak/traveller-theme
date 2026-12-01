@@ -11,6 +11,7 @@ body.tt-faction-trader .tt-dossier { --band: #b8430f; --band-ink: #fff7f0; --ban
 body.tt-faction-navy   .tt-dossier { --band: #a3192a; --band-ink: #fff3f0; --band-deep: #6f0f1b; --band-soft: #f5d3d3; }
 body.tt-faction-drinax .tt-dossier { --band: #5a3a8c; --band-ink: #f6f0ff; --band-deep: #3c2563; --band-soft: #ddd0f2; }
 body.tt-faction-aslan  .tt-dossier { --band: #b8842a; --band-ink: #1a1206; --band-deep: #5e4210; --band-soft: #f6e6c6; }
+body.tt-faction-mono   .tt-dossier { --band: #e6e6e6; --band-ink: #0b0b0b; --band-deep: #8a8a8a; --band-soft: #2a2a2a; }
 
 .tt-dossier .window-content { padding: 0; background: var(--ground); color: var(--ink); overflow: hidden; }
 .tt-dossier form.tt-sheet { height: 100%; font: 15px/1.35 "Barlow", var(--font-sans, sans-serif); font-variant-numeric: tabular-nums; color: var(--ink); }

@@ -87,6 +87,24 @@ body.tt-faction-aslan {
   --tt-route-deeper: #563c0c;
   --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23e6b55a' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
 }
+body.tt-faction-mono {
+  --tt-void: #050505;
+  --tt-ground: #0b0b0b;
+  --tt-panel: #161616;
+  --tt-panel-2: #202020;
+  --tt-line: #404040;
+  --tt-ink-0: #ffffff;
+  --tt-ink: #e6e6e6;
+  --tt-ink-2: #bdbdbd;
+  --tt-ink-3: #9a9a9a;
+  --tt-dim: #707070;
+  --tt-route: #f2f2f2;
+  --tt-route-deep: #3a3a3a;
+  --tt-route-deeper: #262626;
+  --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23f2f2f2' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E");
+}
+/* Black & White has no amber: the "you are here" markers go white too. */
+body.tt-theme.theme-dark.tt-faction-mono { --tt-amber: #ffffff; --color-warm-1: #ffffff; }
 
 /* ---------- Chart palette ---------- */
 body.tt-theme.theme-dark {

@@ -3,7 +3,7 @@
 
 export const MAIN_CHARS = ["STR", "DEX", "END", "INT", "EDU", "SOC"];
 export const PHYSICAL = ["STR", "DEX", "END"];
-export const THEMES = ["astro", "trader", "navy", "drinax", "aslan"];
+export const THEMES = ["astro", "trader", "navy", "drinax", "aslan", "mono"];
 
 /** Characteristic DM as MgT2e computes it (actor.mjs getModifier). */
 export function chaDm(value) {
