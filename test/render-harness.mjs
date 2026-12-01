@@ -71,7 +71,7 @@ const page = (body, theme) => `<!DOCTYPE html><html><head><meta charset="utf-8">
 <style>${["mgt2", "mgt2e", "chat", "items"].map((f) => `@import url("/systems/mgt2e/css/${f}.css") layer(system);`).join("")}
 ${["fonts", "traveller", "mgt2e", "dossier"].map((f) => `@import url("/modules/traveller-theme/styles/${f}.css") layer(modules);`).join("")}
 body{background:#1a1d24;overflow:hidden}.window-app{position:absolute;left:0;top:0;width:840px;height:900px}</style></head>
-<body class="vtt game system-mgt2e theme-dark tt-theme"><div class="app window-app mgt2e sheet actor tt-dossier">
+<body class="vtt game system-mgt2e theme-dark tt-theme tt-faction-${theme}"><div class="app window-app mgt2e sheet actor tt-dossier">
 <header class="window-header flexrow"><h4 class="window-title">Rhys Venn</h4><a class="header-button"><i class="fas fa-palette"></i>Theme</a><a class="header-button"><i class="fas fa-pen"></i>Edit</a><a class="header-button"><i class="fas fa-times"></i>Close</a></header>
 <section class="window-content">${body}</section></div></body></html>`;
 
@@ -84,7 +84,7 @@ const variants = [
 fs.mkdirSync(`${MOD}/test/out`, { recursive: true });
 for (const [tab, theme, edit, open] of variants) {
   const tt = buildView(system, { skills: SKILLS, weapons, armour, gear, augments: [], label }, { open: new Set(open), edit });
-  tt.theme = theme; tt.canEdit = true;
+  tt.canEdit = true;
   let html = template({ actor: { name: "Rhys Venn", img: "icons/svg/mystery-man.svg", _id: "x" }, system, tt, cssClass: "editable", editable: true, enrichedDescription: "<p>Former Imperial Navy gunner, now aboard the Harrier.</p>", enrichedFinanceDescription: "" });
   html = html.replaceAll(`data-tab="${tab}"`, `data-tab="${tab}" data-active="1"`).replace(/class="([^"]*)"([^>]*data-active="1")/g, 'class="$1 active"$2');
   fs.writeFileSync(`${MOD}/test/out/${tab}-${theme}${edit ? "-edit" : ""}.html`, page(html, theme));

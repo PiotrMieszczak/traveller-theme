@@ -4,19 +4,6 @@ const ID = "traveller-theme";
 const TEMPLATE = `modules/${ID}/templates/dossier.hbs`;
 const traveller = () => game.settings.get(ID, "enabled");
 
-export function registerDossierSettings() {
-  game.settings.register(ID, "sheetTheme", {
-    name: "TT.Sheet.Theme",
-    hint: "TT.Sheet.ThemeHint",
-    scope: "client",
-    config: true,
-    type: String,
-    choices: Object.fromEntries(THEMES.map((t) => [t, `TT.Theme.${t}`])),
-    default: "astro",
-    onChange: () => Object.values(ui.windows).filter((w) => w instanceof foundry.appv1.sheets.ActorSheet && w.options.classes.includes("tt-dossier")).forEach((w) => w.render())
-  });
-}
-
 /**
  * The dossier sheet extends MgT2e's own traveller sheet: getData, rolls (.rollable), the damage
  * dialog (.edit-dmg), item actions (.item-*), drag and drop and form submission all stay the system's.
@@ -76,7 +63,6 @@ export function registerDossierSheet() {
         weapons: context.weapons, armour: context.armour, gear: context.gear, augments: context.augments,
         label
       }, { trainedOnly: this._trainedOnly, open: this._open, edit: this._edit && this.isEditable });
-      context.tt.theme = game.settings.get(ID, "sheetTheme");
       context.tt.canEdit = this.isEditable;
       return context;
     }

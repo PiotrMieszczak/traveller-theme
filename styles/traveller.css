@@ -71,6 +71,12 @@ body.tt-theme.theme-dark {
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- Faction accents (the faction setting). Astrogation is the default palette above; all pairs AA. ---------- */
+body.tt-theme.theme-dark.tt-faction-trader { --tt-route: #f2955a; --tt-route-deep: #9a3a0d; --color-warm-2: #9a3a0d; --color-warm-3: #6a2807; --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23f2955a' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E"); }
+body.tt-theme.theme-dark.tt-faction-navy { --tt-route: #f2777f; --tt-route-deep: #a3192a; --color-warm-2: #a3192a; --color-warm-3: #6f0f1b; --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23f2777f' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E"); }
+body.tt-theme.theme-dark.tt-faction-drinax { --tt-route: #b79cf0; --tt-route-deep: #5a3a8c; --color-warm-2: #5a3a8c; --color-warm-3: #3c2563; --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23b79cf0' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E"); }
+body.tt-theme.theme-dark.tt-faction-aslan { --tt-route: #e6b55a; --tt-route-deep: #7a5714; --color-warm-2: #7a5714; --color-warm-3: #563c0c; --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23e6b55a' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E"); }
+
 /* Theme-level variables are re-declared by core on body and on every .themed element, so we follow it there. */
 body.tt-theme.theme-dark,
 body.tt-theme .themed.theme-dark {

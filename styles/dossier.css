@@ -5,12 +5,11 @@
   --band: #1f4c7a; --band-ink: #eef5fb; --band-deep: #14365a; --band-soft: #c9dcee;
   --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%236fb3ea' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E");
 }
-/* Faction themes: band, its ink, the deeper shade for hurt rows, and the soft ink. Every text pair is AA. */
-.tt-dossier .tt-th-astro  { --band: #1f4c7a; --band-ink: #eef5fb; --band-deep: #14365a; --band-soft: #c9dcee; }
-.tt-dossier .tt-th-trader { --band: #b8430f; --band-ink: #fff7f0; --band-deep: #7a2c08; --band-soft: #f6d9c8; }
-.tt-dossier .tt-th-navy   { --band: #a3192a; --band-ink: #fff3f0; --band-deep: #6f0f1b; --band-soft: #f5d3d3; }
-.tt-dossier .tt-th-drinax { --band: #5a3a8c; --band-ink: #f6f0ff; --band-deep: #3c2563; --band-soft: #ddd0f2; }
-.tt-dossier .tt-th-aslan  { --band: #b8842a; --band-ink: #1a1206; --band-deep: #5e4210; --band-soft: #f6e6c6; }
+/* Faction themes (body class from the faction setting): band, its ink, the deeper shade for hurt rows, the soft ink, the accent. Every text pair is AA. */
+body.tt-faction-trader .tt-dossier { --band: #b8430f; --band-ink: #fff7f0; --band-deep: #7a2c08; --band-soft: #f6d9c8; --route: #f2955a; }
+body.tt-faction-navy   .tt-dossier { --band: #a3192a; --band-ink: #fff3f0; --band-deep: #6f0f1b; --band-soft: #f5d3d3; --route: #f2777f; }
+body.tt-faction-drinax .tt-dossier { --band: #5a3a8c; --band-ink: #f6f0ff; --band-deep: #3c2563; --band-soft: #ddd0f2; --route: #b79cf0; }
+body.tt-faction-aslan  .tt-dossier { --band: #b8842a; --band-ink: #1a1206; --band-deep: #5e4210; --band-soft: #f6e6c6; --route: #e6b55a; }
 
 .tt-dossier .window-content { padding: 0; background: var(--ground); color: var(--ink); overflow: hidden; }
 .tt-dossier form.tt-sheet { height: 100%; font: 15px/1.35 "Barlow", var(--font-sans, sans-serif); font-variant-numeric: tabular-nums; color: var(--ink); }
