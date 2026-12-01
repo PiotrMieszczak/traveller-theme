@@ -27,8 +27,15 @@ restyled roll cards in chat. No build step, no dependencies.
 
 ## Install
 
-In Foundry, **Add-on Modules → Install Module**, or copy this folder into
-`Data/modules/traveller-theme`, then enable **Traveller Theme: Astrogation** in your world.
+In Foundry, go to **Add-on Modules → Install Module** and paste this manifest URL:
+
+```
+https://github.com/PiotrMieszczak/traveller-theme/releases/latest/download/module.json
+```
+
+Then enable **Traveller Theme: Astrogation** in your world. To install by hand, unzip
+`traveller-theme.zip` from the [latest release](https://github.com/PiotrMieszczak/traveller-theme/releases/latest)
+into `Data/modules/traveller-theme`.
 
 Works on Foundry v13 and v14. The Dossier sheet and chat cards need the
 [Mongoose Traveller 2e](https://foundryvtt.com/packages/mgt2e) system; the interface
