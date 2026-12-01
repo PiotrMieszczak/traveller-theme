@@ -3,44 +3,118 @@
    so switching it off, or using the light scheme, leaves stock Foundry untouched.
    Core paints almost everything from its palette primitives, so those carry most of the theme. */
 
-/* ---------- Chart palette ---------- */
-body.tt-theme.theme-dark {
+/* ---------- Faction palettes: every surface, line, ink and accent the theme draws with ----------
+   Set on <body> by the faction setting, so the interface, MgT2e sheets and the Dossier all follow it.
+   Astrogation is the default. Every ink and accent clears WCAG AA on every surface. */
+
+body {
   --tt-void: #08111e;
   --tt-ground: #0d1a2b;
   --tt-panel: #142740;
   --tt-panel-2: #1b3352;
   --tt-line: #2b4769;
-  --tt-line-soft: rgb(120 170 220 / 0.16);
+  --tt-ink-0: #eef5fb;
   --tt-ink: #d7e6f3;
   --tt-ink-2: #aac1d7;
-  --tt-ink-3: #8199b2;
+  --tt-ink-3: #87a0b9;
+  --tt-dim: #5f7a96;
   --tt-route: #6fb3ea;
   --tt-route-deep: #1f4c7a;
+  --tt-route-deeper: #12345a;
+  --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%236fb3ea' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
+}
+body.tt-faction-trader {
+  --tt-void: #140b06;
+  --tt-ground: #1c110a;
+  --tt-panel: #2a1a10;
+  --tt-panel-2: #372216;
+  --tt-line: #5e3d26;
+  --tt-ink-0: #fff7f0;
+  --tt-ink: #f2e4d8;
+  --tt-ink-2: #d6bfae;
+  --tt-ink-3: #b09683;
+  --tt-dim: #87705f;
+  --tt-route: #f2955a;
+  --tt-route-deep: #9a3a0d;
+  --tt-route-deeper: #6a2807;
+  --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23f2955a' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
+}
+body.tt-faction-navy {
+  --tt-void: #12080a;
+  --tt-ground: #1a0c0f;
+  --tt-panel: #281317;
+  --tt-panel-2: #351a1f;
+  --tt-line: #5e2c34;
+  --tt-ink-0: #fff3f0;
+  --tt-ink: #f1e0df;
+  --tt-ink-2: #d4b8b8;
+  --tt-ink-3: #b09294;
+  --tt-dim: #876b6e;
+  --tt-route: #f2777f;
+  --tt-route-deep: #a3192a;
+  --tt-route-deeper: #6f0f1b;
+  --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23f2777f' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
+}
+body.tt-faction-drinax {
+  --tt-void: #0d0916;
+  --tt-ground: #140e20;
+  --tt-panel: #1f1630;
+  --tt-panel-2: #2a1e40;
+  --tt-line: #4a386e;
+  --tt-ink-0: #f6f0ff;
+  --tt-ink: #e6def5;
+  --tt-ink-2: #c4b6dc;
+  --tt-ink-3: #a090bb;
+  --tt-dim: #7a6c94;
+  --tt-route: #b79cf0;
+  --tt-route-deep: #5a3a8c;
+  --tt-route-deeper: #3c2563;
+  --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23b79cf0' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
+}
+body.tt-faction-aslan {
+  --tt-void: #110d05;
+  --tt-ground: #1a1409;
+  --tt-panel: #261d0e;
+  --tt-panel-2: #322713;
+  --tt-line: #5a4624;
+  --tt-ink-0: #fff8e8;
+  --tt-ink: #f1e6cf;
+  --tt-ink-2: #d5c4a3;
+  --tt-ink-3: #b09e7b;
+  --tt-dim: #87775a;
+  --tt-route: #e6b55a;
+  --tt-route-deep: #7a5714;
+  --tt-route-deeper: #563c0c;
+  --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23e6b55a' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* ---------- Chart palette ---------- */
+body.tt-theme.theme-dark {
+  /* Surfaces, lines, inks and the accent come from the faction palettes above; these stay the same in every faction. */
+  --tt-line-soft: color-mix(in srgb, var(--tt-route) 16%, transparent);
   --tt-amber: #ffc23d;
   --tt-red: #ef5a5f;
   --tt-green: #4fc790;
-  --tt-hatch: repeating-linear-gradient(135deg, rgb(170 200 230 / 0.07) 0 5px, transparent 5px 11px);
-  /* Flat-top hex grid, one tile. Kept faint: it's chart paper, not decoration. */
-  --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%236fb3ea' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
+  --tt-hatch: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tt-ink) 7%, transparent) 0 5px, transparent 5px 11px);
   --tt-route-dash: repeating-linear-gradient(90deg, var(--tt-line) 0 6px, transparent 6px 10px);
 
   /* Core primitives */
-  --color-cool-5: #0d1a2b;
-  --color-cool-5-25: rgb(13 26 43 / 0.25);
-  --color-cool-5-50: rgb(13 26 43 / 0.5);
-  --color-cool-5-75: rgb(13 26 43 / 0.75);
-  --color-cool-5-90: rgb(13 26 43 / 0.94);
-  --color-cool-4: #172c47;
-  --color-cool-3: #2b4769;
+  --color-cool-5: var(--tt-ground);
+  --color-cool-5-25: color-mix(in srgb, var(--tt-ground) 25%, transparent);
+  --color-cool-5-50: color-mix(in srgb, var(--tt-ground) 50%, transparent);
+  --color-cool-5-75: color-mix(in srgb, var(--tt-ground) 75%, transparent);
+  --color-cool-5-90: color-mix(in srgb, var(--tt-ground) 94%, transparent);
+  --color-cool-4: color-mix(in srgb, var(--tt-panel) 60%, var(--tt-panel-2));
+  --color-cool-3: var(--tt-line);
   --color-warm-1: #ffc23d;
-  --color-warm-2: #1f4c7a;
-  --color-warm-3: #12345a;
-  --color-light-1: #eef5fb;
-  --color-light-2: #d7e6f3;
-  --color-light-3: #bcd0e2;
-  --color-light-4: #9fb6cc;
-  --color-light-5: #8199b2;
-  --color-light-6: #5f7a96;
+  --color-warm-2: var(--tt-route-deep);
+  --color-warm-3: var(--tt-route-deeper);
+  --color-light-1: var(--tt-ink-0);
+  --color-light-2: var(--tt-ink);
+  --color-light-3: color-mix(in srgb, var(--tt-ink) 50%, var(--tt-ink-2));
+  --color-light-4: color-mix(in srgb, var(--tt-ink-2) 60%, var(--tt-ink-3));
+  --color-light-5: var(--tt-ink-3);
+  --color-light-6: var(--tt-dim);
   --color-text-accent: var(--tt-route);
   --color-text-hyperlink: var(--tt-route);
   --color-shadow-primary: var(--tt-route-deep);
@@ -71,12 +145,6 @@ body.tt-theme.theme-dark {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Faction accents (the faction setting). Astrogation is the default palette above; all pairs AA. ---------- */
-body.tt-theme.theme-dark.tt-faction-trader { --tt-route: #f2955a; --tt-route-deep: #9a3a0d; --color-warm-2: #9a3a0d; --color-warm-3: #6a2807; --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23f2955a' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E"); }
-body.tt-theme.theme-dark.tt-faction-navy { --tt-route: #f2777f; --tt-route-deep: #a3192a; --color-warm-2: #a3192a; --color-warm-3: #6f0f1b; --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23f2777f' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E"); }
-body.tt-theme.theme-dark.tt-faction-drinax { --tt-route: #b79cf0; --tt-route-deep: #5a3a8c; --color-warm-2: #5a3a8c; --color-warm-3: #3c2563; --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23b79cf0' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E"); }
-body.tt-theme.theme-dark.tt-faction-aslan { --tt-route: #e6b55a; --tt-route-deep: #7a5714; --color-warm-2: #7a5714; --color-warm-3: #563c0c; --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23e6b55a' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E"); }
-
 /* Theme-level variables are re-declared by core on body and on every .themed element, so we follow it there. */
 body.tt-theme.theme-dark,
 body.tt-theme .themed.theme-dark {
@@ -87,13 +155,13 @@ body.tt-theme .themed.theme-dark {
   --color-text-selection: var(--tt-void);
   --color-text-selection-bg: var(--tt-route);
   --hr-gradient: var(--tt-route-dash);
-  --sidebar-background: rgb(13 26 43 / 0.94);
+  --sidebar-background: color-mix(in srgb, var(--tt-ground) 94%, transparent);
   --sidebar-separator: 1px solid var(--tt-line);
   --sidebar-entry-hover-bg: var(--tt-line-soft);
-  --table-background-color: rgb(13 26 43 / 0.5);
+  --table-background-color: color-mix(in srgb, var(--tt-ground) 50%, transparent);
   --table-header-bg-color: var(--tt-panel-2);
   --table-header-border-color: var(--tt-line);
-  --table-row-color-even: rgb(120 170 220 / 0.05);
+  --table-row-color-even: color-mix(in srgb, var(--tt-route) 5%, transparent);
   --table-row-color-highlight: var(--tt-panel-2);
   --content-link-background: var(--tt-panel);
   --content-link-border-color: var(--tt-line);
@@ -104,7 +172,7 @@ body.tt-theme .themed.theme-dark {
 body.tt-theme.theme-dark .application,
 body.tt-theme .themed.theme-dark.application,
 body.tt-theme .themed.theme-dark .application {
-  --background: rgb(13 26 43 / 0.96);
+  --background: color-mix(in srgb, var(--tt-ground) 96%, transparent);
   --color-header-background: var(--tt-void);
   --color-border: var(--tt-line);
   --color-tabs-border: var(--tt-line);
@@ -140,13 +208,13 @@ body.tt-theme .themed.theme-dark :is(button, a.button).bright {
   --button-background-color: var(--tt-route-deep);
   --button-border-color: var(--tt-route);
   --button-text-color: var(--color-light-1);
-  --button-hover-background-color: #2a64a0;
+  --button-hover-background-color: color-mix(in srgb, var(--tt-route-deep) 70%, var(--tt-route));
   --button-hover-border-color: var(--color-light-2);
   --button-hover-text-color: #fff;
 }
 body.tt-theme.theme-dark :is(.ui-control, .placeable-hud),
 body.tt-theme .themed.theme-dark :is(.ui-control, .placeable-hud) {
-  --control-bg-color: rgb(13 26 43 / 0.85);
+  --control-bg-color: color-mix(in srgb, var(--tt-ground) 85%, transparent);
   --control-border-color: var(--tt-line);
   --control-icon-color: var(--tt-ink-2);
   --control-hover-bg-color: var(--tt-panel-2);
@@ -345,13 +413,13 @@ body.tt-theme.theme-dark :is(.journal-entry-page, .editor-content) code {
 
 /* ---------- Players, hotbar, scene navigation ---------- */
 body.tt-theme.theme-dark #players {
-  --background-color: rgb(13 26 43 / 0.85);
+  --background-color: color-mix(in srgb, var(--tt-ground) 85%, transparent);
   --border-color: var(--tt-line);
   --player-name-self-color: var(--tt-ink);
   --player-name-idle-color: var(--tt-ink-3);
 }
 body.tt-theme.theme-dark #hotbar {
-  --slot-color: rgb(13 26 43 / 0.9);
+  --slot-color: color-mix(in srgb, var(--tt-ground) 90%, transparent);
   --key-bg-color-empty: var(--tt-ground);
   --key-bg-color-full: var(--tt-panel-2);
   --key-text-color: var(--tt-ink-2);

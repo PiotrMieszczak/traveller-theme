@@ -16,7 +16,7 @@ restyled roll cards in chat. No build step, no dependencies.
   Applies when the Applications and Interface colour schemes are both set to **Dark**.
 - **Per-player switch.** Each player turns the look on or off for themselves: the module
   setting, the button in every actor sheet's title bar, or **Alt+T**.
-- **Faction colours.** Each player picks an accent palette for the whole interface and the
+- **Faction colours.** Each player picks a colour palette (backgrounds, panels, lines, text and accents) for the whole interface and the
   Dossier sheet: Astrogation, Free Trader, Imperial Navy, House Drinax or Aslan. All text
   colour pairs meet WCAG AA contrast.
 - **Traveller Dossier sheet (MgT2e).** A character sheet built on the MgT2e system's own
