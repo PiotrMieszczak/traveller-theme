@@ -4,8 +4,8 @@
    Core paints almost everything from its palette primitives, so those carry most of the theme. */
 
 /* ---------- Faction palettes: every surface, line, ink and accent the theme draws with ----------
-   Set on <body> by the faction setting, so the interface, MgT2e sheets and the Dossier all follow it.
-   Astrogation is the default. Every ink and accent clears WCAG AA on every surface. */
+   Astrogation, on <body>, is the interface's. The others apply to a Dossier window whose character
+   has that colour (⚙ Sheet → Dossier colour). Every ink and accent clears WCAG AA on every surface. */
 
 body {
   --tt-void: #08111e;
@@ -23,7 +23,7 @@ body {
   --tt-route-deeper: #12345a;
   --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%236fb3ea' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
 }
-body.tt-faction-trader {
+.tt-th-trader {
   --tt-void: #140b06;
   --tt-ground: #1c110a;
   --tt-panel: #2a1a10;
@@ -39,7 +39,7 @@ body.tt-faction-trader {
   --tt-route-deeper: #6a2807;
   --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23f2955a' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
 }
-body.tt-faction-navy {
+.tt-th-navy {
   --tt-void: #12080a;
   --tt-ground: #1a0c0f;
   --tt-panel: #281317;
@@ -55,7 +55,7 @@ body.tt-faction-navy {
   --tt-route-deeper: #6f0f1b;
   --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23f2777f' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
 }
-body.tt-faction-drinax {
+.tt-th-drinax {
   --tt-void: #0d0916;
   --tt-ground: #140e20;
   --tt-panel: #1f1630;
@@ -71,7 +71,7 @@ body.tt-faction-drinax {
   --tt-route-deeper: #3c2563;
   --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23b79cf0' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
 }
-body.tt-faction-aslan {
+.tt-th-aslan {
   --tt-void: #110d05;
   --tt-ground: #1a1409;
   --tt-panel: #261d0e;
@@ -87,7 +87,7 @@ body.tt-faction-aslan {
   --tt-route-deeper: #563c0c;
   --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23e6b55a' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
 }
-body.tt-faction-mono {
+.tt-th-mono {
   --tt-void: #050505;
   --tt-ground: #0b0b0b;
   --tt-panel: #161616;
@@ -104,7 +104,7 @@ body.tt-faction-mono {
   --tt-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17.32'%3E%3Cpath d='M0 8.66 5 0h10l5 8.66L15 17.32H5ZM20 8.66h10' fill='none' stroke='%23f2f2f2' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E");
 }
 /* Black & White has no amber: the "you are here" markers go white too. */
-body.tt-theme.theme-dark.tt-faction-mono { --tt-amber: #ffffff; --color-warm-1: #ffffff; }
+.tt-th-mono { --tt-amber: #ffffff; --color-warm-1: #ffffff; }
 
 /* ---------- Chart palette ---------- */
 body.tt-theme.theme-dark {

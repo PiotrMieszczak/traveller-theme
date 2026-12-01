@@ -14,14 +14,16 @@ restyled roll cards in chat. No build step, no dependencies.
 
 - **Astrogation interface.** Restyles the core Foundry UI (sidebar, windows, chat, controls).
   Applies when the Applications and Interface colour schemes are both set to **Dark**.
-- **Per-player switch.** Each player turns the look on or off for themselves: the module
-  setting, the button in every actor sheet's title bar, or **Alt+T**.
-- **Faction colours.** Each player picks a colour palette (backgrounds, panels, lines, text and accents) for the whole interface and the
-  Dossier sheet: Astrogation, Free Trader, Imperial Navy, House Drinax, Aslan or Black & White. All text
-  colour pairs meet WCAG AA contrast.
+  It never changes character sheets: the MgT2e system's sheets keep their own look.
+- **Per-player switch.** Each player turns the interface theme on or off for themselves in
+  Game Settings (**Interface theme: Astrogation**) or with **Alt+T**.
 - **Traveller Dossier sheet (MgT2e).** A character sheet built on the MgT2e system's own
   traveller sheet, so rolls, damage, items and drag-and-drop keep working. Play and Edit
-  modes, a skill filter and a trained-only view.
+  modes, a skill filter and a trained-only view. Choose it per character in the sheet's
+  **⚙ Sheet** settings.
+- **Dossier colours.** In the same **⚙ Sheet** settings, pick the Dossier's colour:
+  Astrogation, Free Trader, Imperial Navy, House Drinax, Aslan or Black & White. It is saved
+  on the character, so everyone sees the same. All text colour pairs meet WCAG AA contrast.
 - **Chat roll cards (MgT2e).** Plain outcome wording and clearer damage on roll messages.
 - **Languages:** English and Polish.
 

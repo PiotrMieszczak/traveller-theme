@@ -1,11 +1,10 @@
 {
-  "TT.Setting.name": "Motyw Traveller",
-  "TT.Setting.hint": "Wyświetla interfejs jako mapę astrogacyjną. Działa, gdy schemat kolorów Aplikacji i Interfejsu jest ustawiony na Ciemny.",
+  "TT.Setting.name": "Motyw interfejsu: Astrogacja",
+  "TT.Setting.hint": "Pokazuje okna, pasek boczny i czat jako ciemną mapę astrogacyjną. Wyłączone: standardowy wygląd Foundry. Działa tylko u Ciebie i nie zmienia kart postaci: kartę i jej kolor wybierasz w ustawieniach ⚙ Sheet postaci. Wymaga ciemnego schematu kolorów Aplikacji i Interfejsu.",
   "TT.Chat.Damage": "Obrażenia",
   "TT.Sheet.Label": "Dossier Travellera",
-  "TT.Sheet.Theme": "Kolory frakcji",
-  "TT.Sheet.ThemeHint": "Kolory akcentów całego interfejsu i karty postaci Dossier. Każdy gracz wybiera własne.",
-  "TT.Sheet.ThemeShort": "Motyw",
+  "TT.Sheet.Theme": "Kolor karty Dossier",
+  "TT.Sheet.ThemeHint": "Kolor karty Dossier Travellera. Zapisany na tej postaci, więc każdy widzi ten sam.",
   "TT.Theme.astro": "Astrogacja",
   "TT.Theme.trader": "Wolny Handlarz",
   "TT.Theme.navy": "Flota Imperium",
@@ -73,7 +72,5 @@
   "TT.Outcome.near": "O włos",
   "TT.Outcome.failure": "Porażka",
   "TT.Outcome.disaster": "Katastrofa",
-  "TT.Look.Official": "Oficjalny wygląd",
-  "TT.Look.Traveller": "Wygląd Traveller",
-  "TT.Look.Toggle": "Przełącz między oficjalnym wyglądem MgT2e a motywem Traveller"
+  "TT.Look.Toggle": "Włącz lub wyłącz motyw interfejsu Astrogacja"
 }

@@ -2,7 +2,35 @@ import { buildView, THEMES } from "./sheet-model.mjs";
 
 const ID = "traveller-theme";
 const TEMPLATE = `modules/${ID}/templates/dossier.hbs`;
-const traveller = () => game.settings.get(ID, "enabled");
+
+/** The Dossier colour saved on a character; Astrogation when unset or unknown. */
+export const sheetColour = (actor) => {
+  const f = actor?.getFlag?.(ID, "colour");
+  return THEMES.includes(f) ? f : THEMES[0];
+};
+
+/**
+ * Adds "Dossier colour" under the sheet choice in a traveller's ⚙ Sheet dialog. It saves on change, straight
+ * onto the character, because the dialog's own submit only knows its core fields.
+ */
+export function addSheetColourField(app, html) {
+  const doc = app.document;
+  if (doc?.documentName !== "Actor" || doc.type !== "traveller" || html.querySelector(".tt-colour-field")) return;
+  const sheetGroup = html.querySelector('[name="sheetClass"]')?.closest(".form-group");
+  if (!sheetGroup) return;
+  const field = new foundry.data.fields.StringField({
+    label: "TT.Sheet.Theme", hint: "TT.Sheet.ThemeHint",
+    choices: Object.fromEntries(THEMES.map((t) => [t, `TT.Theme.${t}`]))
+  });
+  const group = field.toFormGroup({ localize: true, classes: ["tt-colour-field"] },
+    { name: "tt-colour", value: sheetColour(doc), localize: true, disabled: !doc.isOwner });
+  group.querySelector("select").addEventListener("change", (ev) => {
+    ev.stopPropagation();
+    doc.setFlag(ID, "colour", ev.currentTarget.value);
+  });
+  sheetGroup.after(group);
+  app.setPosition({ height: "auto" });
+}
 
 /**
  * The dossier sheet extends MgT2e's own traveller sheet: getData, rolls (.rollable), the damage
@@ -27,25 +55,7 @@ export function registerDossierSheet() {
     }
 
     get template() {
-      return this._look ? TEMPLATE : super.template;
-    }
-
-    // Each player picks the look (the theme's "enabled" setting). With it off, this sheet is
-    // MgT2e's own traveller sheet: its options, template and tabs, untouched.
-    _look = true;
-    _applyLook() {
-      const on = traveller();
-      if (on === this._look) return;
-      this._look = on;
-      const opts = on ? this.constructor.defaultOptions : Base.defaultOptions;
-      for (const k of ["classes", "tabs", "width", "height"]) this.options[k] = opts[k];
-      Object.assign(this.position, { width: opts.width, height: opts.height });
-      this._tabs = this._createTabHandlers();
-    }
-
-    render(force, options) {
-      this._applyLook();
-      return super.render(force, options);
+      return TEMPLATE;
     }
 
     _edit = false;
@@ -69,7 +79,6 @@ export function registerDossierSheet() {
 
     _getHeaderButtons() {
       const buttons = super._getHeaderButtons();
-      if (!this._look) return buttons;
       if (this.isEditable) {
         buttons.unshift({
           label: this._edit ? "TT.Sheet.Play" : "TT.Sheet.Edit",
@@ -78,21 +87,14 @@ export function registerDossierSheet() {
           onclick: () => { this._edit = !this._edit; this.render(true); }
         });
       }
-      buttons.unshift({
-        label: "TT.Sheet.ThemeShort",
-        class: "tt-theme-pick",
-        icon: "fas fa-palette",
-        onclick: () => {
-          const next = THEMES[(THEMES.indexOf(game.settings.get(ID, "sheetTheme")) + 1) % THEMES.length];
-          game.settings.set(ID, "sheetTheme", next);
-        }
-      });
       return buttons;
     }
 
     async _render(force, options) {
       await super._render(force, options);
-      if (!this._look) return;
+      // The character's colour, on the window so its header and the sheet both take the palette.
+      const faction = sheetColour(this.actor);
+      for (const t of THEMES) this.element?.[0]?.classList.toggle(`tt-th-${t}`, t === faction);
       // The header is rebuilt only on a full render, so keep the mode button's label honest.
       const mode = this.element?.find?.(".tt-mode");
       if (mode?.length) mode.html(`<i class="${this._edit ? "fas fa-dice" : "fas fa-pen"}"></i>${game.i18n.localize(this._edit ? "TT.Sheet.Play" : "TT.Sheet.Edit")}`);
@@ -100,7 +102,6 @@ export function registerDossierSheet() {
 
     activateListeners(html) {
       super.activateListeners(html);
-      if (!this._look) return;
       html.find(".tt-spec-toggle").on("click", (ev) => {
         ev.preventDefault();
         ev.stopPropagation();

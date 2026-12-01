@@ -1,11 +1,10 @@
 {
-  "TT.Setting.name": "Traveller theme",
-  "TT.Setting.hint": "Show the interface as an astrogation chart. Applies when the Applications and Interface color schemes are both set to Dark.",
+  "TT.Setting.name": "Interface theme: Astrogation",
+  "TT.Setting.hint": "Shows windows, the sidebar and chat as a dark astrogation chart. Off: Foundry's standard look. Only for you, and it never changes character sheets: pick the sheet and its colour in a character's ⚙ Sheet settings. Needs the Applications and Interface colour schemes set to Dark.",
   "TT.Chat.Damage": "Damage",
   "TT.Sheet.Label": "Traveller Dossier",
-  "TT.Sheet.Theme": "Faction colours",
-  "TT.Sheet.ThemeHint": "Accent colours for the whole interface and the Traveller Dossier sheet. Each player picks their own.",
-  "TT.Sheet.ThemeShort": "Theme",
+  "TT.Sheet.Theme": "Dossier colour",
+  "TT.Sheet.ThemeHint": "Colour of the Traveller Dossier sheet. Saved on this character, so everyone sees the same.",
   "TT.Theme.astro": "Astrogation",
   "TT.Theme.trader": "Free Trader",
   "TT.Theme.navy": "Imperial Navy",
@@ -73,7 +72,5 @@
   "TT.Outcome.near": "Near miss",
   "TT.Outcome.failure": "Failure",
   "TT.Outcome.disaster": "Disaster",
-  "TT.Look.Official": "Official look",
-  "TT.Look.Traveller": "Traveller look",
-  "TT.Look.Toggle": "Switch between the official MgT2e look and the Traveller theme"
+  "TT.Look.Toggle": "Turn the Astrogation interface theme on or off"
 }
